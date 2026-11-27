@@ -219,6 +219,57 @@ PYTHONPATH=build/port_plain:. ./tools/py tools/panel_rank.py --cands cand9D6ER4 
 > 卡组 id = `decks/pool_final` 下排序后的位置（`native/tools/export_tables.py <out> --pool decks/pool_final`）。
 > 池子里 champion 是"字母序第一"，不是我们实际用的那套 —— 需要 `main=` 覆盖。
 
+## 模型登记（model registry，2026-11-27）
+
+### 强模型现在都在哪（散在四处）
+
+| 位置 | 内容 | 进 git？ |
+|---|---|---|
+| `build/agents/<name>/` | 可评测 agent 目录（`model.pt` + `deck.csv` + 软链骨架）—— **137 个 / 37 副牌**（e1d7 34 个、9d6e 16 个、0904 16 个…） | ❌ gitignore |
+| `models/ppo/<name>.bin` | 训练产出的扁平权重（18,205,408 B）—— **118 个** | ❌ gitignore |
+| `logs/meta/<name>_v2_s<seed>/` | v2 面板读数（53 套） | ❌ gitignore |
+| `tools/driver_registry.py` + `docs/…-choice-strong.csv` | 名字↔卡组映射、**一格一个驾驶员**的选人矩阵 | ✅ 但只记一个 |
+
+⇒ 单格只有一个强模型的写法**记不住** evo loop 每轮 20 个候选：谁的儿子、什么配方、多少强度，全靠人脑。
+所以补一层登记簿：**权重本体不入库（太大），元数据 + 指纹入库**。
+
+### `registry/models.jsonl`（append-only，git 跟踪）
+
+一行一个模型，同一 `id` 取最后一条：
+
+| 字段 | 含义 |
+|---|---|
+| `id` / `name` / `deck` / `deck_md5` | 身份，`id = "<卡组短名>/<模型名>"`（如 `9d6e/cand9D6ER4`） |
+| `agent_dir` / `bin` / `pt` + `*_md5` / `*_bytes` | 权重位置 + 完整性指纹（`.bin` 必须 18,205,408 B） |
+| `kind` | `checkpoint` / `chunk` / `swa` / `specialist` / `port` / `baseline` |
+| `lineage` | `{round, lineage, parent, anchor_mode, slack_pp}` —— **族谱可重建** |
+| `recipe` | `{init, lr, steps, split, kl_coef, league_pct}` |
+| `strength` | `{bank: {wr, n, seed}, panel: {tag, seeds, n_cells, excl_7e39, per_cell}}` |
+| `gate` | `{pp, need, passed}` —— 该轮晋级判定 |
+| `status` / `created` / `commit` | `candidate` / `promoted` / `baseline` … |
+
+**每副牌不止一个强模型** —— 用 `decks/strong_roster.tsv`（由登记簿生成）代替"一格一个驾驶员"：
+
+```
+deck                     rank  id                    kind        bank_wr  panel_excl_7e39  panel_cells
+dunsparce_abra__9d6e     1     9d6e/cand9D6ED1B      checkpoint  -        59.2             16
+dunsparce_abra__9d6e     2     9d6e/cand9D6E_SWA3    swa         -        58.7             1
+...
+```
+
+选人逻辑（含未来的卡组后验路由）读这张表取 **top-K**，不再假设每格只有一个驾驶员。
+
+```bash
+./tools/py tools/model_registry.py backfill            # 把已有 agent 全登记（幂等）
+./tools/py tools/model_registry.py rank --deck 9d6e --top 8
+./tools/py tools/model_registry.py show 9d6e/cand9D6ER4
+./tools/py tools/model_registry.py verify              # 权重存在 + 指纹一致
+./tools/py tools/model_registry.py export-strong --top 4 --metric panel
+```
+
+**evo loop 自动登记**：每个候选评完（bank 胜率 + 闸门结论）立刻 `registry add` 一条，
+带完整 lineage 与配方，所以 5 轮跑完能得到 20×5 棵族谱，而不是一堆分不清的 `.bin`。
+
 ## 机器与运维纪律
 
 - **1 台 GPU**（RTX 4090 24G，`/root/ptcg_train_kit/port_repo`）+ **CPU 评估机**（`/root/eval_cpu_kit`，32 核 / 14 worker）。
@@ -247,8 +298,10 @@ PYTHONPATH=build/port_plain:. ./tools/py tools/panel_rank.py --cands cand9D6ER4 
 │
 ├── agents/                  # 规则基线（greedy / rollout_agent / random_baseline…）
 ├── framework/               # 旧规则线框架（搜索 / 填充器 / 特征），已封存
-├── build/agents/            # ★ 候选权重（<name>/model.pt + .bin）
-├── decks/                   # 卡组资产（见上表）
+├── registry/models.jsonl    # ★ 模型登记簿（元数据 + 指纹，权重本体不入库）
+├── build/agents/            # 候选权重目录（gitignore）
+├── models/ppo/              # 训练权重 .bin/.pt（gitignore）
+├── decks/                   # 卡组资产 + strong_roster.tsv（每副牌 top-K 强模型）
 ├── logs/meta/               # 面板结果 logs/meta/<cand>_v2_s<seed>/vs_<cell>.json（gitignore）
 │
 ├── tools/                   # ★ 主力工具（100+）
@@ -262,6 +315,7 @@ PYTHONPATH=build/port_plain:. ./tools/py tools/panel_rank.py --cands cand9D6ER4 
 │   ├── driver_registry.py   #   驾驶员注册表（check = 0 error，禁止手改表）
 │   ├── evo_loop.py          #   ★ 进化式选育循环（20 候选/轮，bank 闸门 +1.5pp，KL 锚棘轮）
 │   ├── bank_audit.py        #   bank 强度体检（A vs bank 胜率 >0.8 或 <0.1 判不合格）
+│   ├── model_registry.py    #   模型登记簿（族谱/配方/强度/指纹，append-only JSONL）
 │   └── force_finish_deadline.sh  # 兜底关机
 │
 └── docs/                    # 结论与记录（见下）

@@ -1,0 +1,71 @@
+# 由 tools/model_registry.py export-strong 生成；每副牌前 4 个强模型
+deck	rank	id	kind	bank_wr	panel_excl_7e39	panel_cells	status
+abra_kadabra__3f45	1	3f45/init_3f45	port			0	baseline
+abra_kadabra__e8ee	1	e8ee/init_e8ee	port			0	baseline
+abra_kadabra__e8ee	2	e8ee/port_e8ee	port			0	baseline
+abra_kadabra__f5f8	1	f5f8/candf5f8E	checkpoint		54.6	16	candidate
+abra_kadabra__f5f8	2	f5f8/c_abra	checkpoint			0	candidate
+abra_kadabra__f5f8	3	f5f8/candf5f8D	checkpoint			0	candidate
+abra_kadabra__f5f8	4	f5f8/candf5f8F	checkpoint			0	candidate
+beldum-metang__cb25	1	cb25/candCB25R1	checkpoint		24.3	16	candidate
+beldum-metang__cb25	2	cb25/init_cb25	port			0	baseline
+beldum_metang__a47a	1	a47a/candA47AR1	checkpoint		50.1	16	candidate
+beldum_metang__a47a	2	a47a/cA47AR1	checkpoint			0	candidate
+beldum_metang__a47a	3	a47a/init_a47a	port			0	baseline
+beldum_metang__f91d	1	f91d/init_f91d	port			0	baseline
+dreepy-drakloak__049c	1	049c/cand049CR1	checkpoint		31.5	16	candidate
+dreepy-drakloak__049c	2	049c/bc_049c	checkpoint			0	candidate
+dreepy-drakloak__1917	1	1917/bc_1917	checkpoint			0	candidate
+dreepy-drakloak__5b8f	1	5b8f/cand5B8FR1	checkpoint		52.3	16	candidate
+dreepy-drakloak__5b8f	2	5b8f/bc_5b8f	checkpoint			0	candidate
+dreepy-drakloak__8fe3	1	8fe3/cand8FE3R1	checkpoint		54.1	16	candidate
+dreepy-drakloak__8fe3	2	8fe3/bc_8fe3	checkpoint			0	candidate
+dreepy_drakloak__07be	1	07be/bc_07be	checkpoint			0	candidate
+dreepy_drakloak__3eaa	1	3eaa/cand3EAAR1	checkpoint		50.1	16	candidate
+dreepy_drakloak__3eaa	2	3eaa/bc_3eaa	checkpoint			0	candidate
+dreepy_drakloak__3eaa	3	3eaa/c3EAAR1	checkpoint			0	candidate
+dreepy_drakloak__3eaa	4	3eaa/opp_3eaa	checkpoint			0	candidate
+dreepy_drakloak__ea39	1	ea39/bc_ea39	checkpoint			0	candidate
+dunsparce_abra__0bf5	1	0bf5/cand0bf5S	checkpoint			0	candidate
+dunsparce_abra__0bf5	2	0bf5/opp_dunsparce_0bf5	checkpoint			0	candidate
+dunsparce_abra__9d6e	1	9d6e/cand9D6ED1B	checkpoint		59.2	16	candidate
+dunsparce_abra__9d6e	2	9d6e/cand9D6E_SWA3	swa		58.7	1	candidate
+dunsparce_abra__9d6e	3	9d6e/cand9D6ER4	checkpoint		58.6	16	candidate
+dunsparce_abra__9d6e	4	9d6e/cand9D6ED1	checkpoint		58.4	16	candidate
+dunsparce_abra__db04	1	db04/g6_db04	checkpoint			0	candidate
+dunsparce_abra__db04	2	db04/port_db04	port			0	baseline
+grookey_thwackey__2617	1	2617/c_grookey	checkpoint			0	candidate
+grookey_thwackey__2617	2	2617/g6_db04_on_2617	checkpoint			0	candidate
+grookey_thwackey__2617	3	2617/ph3_2617_v1	checkpoint			0	candidate
+grookey_thwackey__2617	4	2617/ph3_2617_v2	checkpoint			0	candidate
+mega_kangaskhan_ex_dwebble__0382	1	0382/init_0382	port			0	baseline
+mega_lucario_ex_solrock__77a5	1	77a5/init_77a5	port			0	baseline
+shuppet_dhelmise__0d86	1	0d86/g8_bc_parent	checkpoint			0	candidate
+shuppet_dhelmise__0d86	2	0d86/g8_shuppet	checkpoint			0	candidate
+shuppet_dhelmise__0d86	3	0d86/opp_shuppet_human	checkpoint			0	candidate
+shuppet_dhelmise__0d86	4	0d86/p_0d86	checkpoint			0	candidate
+slowpoke-academyatnight__71b2	1	71b2/init_71b2	port			0	baseline
+slowpoke_slowking__26c6	1	26c6/bc_26c6	checkpoint			0	candidate
+slowpoke_slowking__26c6	2	26c6/cand26c6S	checkpoint			0	candidate
+slowpoke_slowking__26c6	3	26c6/port_26c6	port			0	baseline
+slowpoke_slowking__26c6	4	26c6/r1A_26c6	checkpoint			0	candidate
+teal_mask_ogerpon_ex_applin__7e39	1	7e39/cand7e39S	checkpoint			0	candidate
+teal_mask_ogerpon_ex_applin__7e39	2	7e39/p_7e39	checkpoint			0	candidate
+teal_mask_ogerpon_ex_applin__7e39	3	7e39/port_7e39	port			0	baseline
+tealmaskogerponex-forestofvitality__0b34	1	0b34/cand0B34R1	checkpoint		44.1	16	candidate
+tealmaskogerponex-forestofvitality__0b34	2	0b34/init_0b34	port			0	baseline
+unseen__91808263	1	91808263/cand9180R1	checkpoint		72.5	16	candidate
+unseen__91808263	2	91808263/bc_9180	checkpoint			0	candidate
+unseen__91808263	3	91808263/init_9180	port			0	baseline
+unseen__91808263	4	91808263/port_on_91808263	port			0	baseline
+unseen__9bc9d655	1	9bc9d655/bc_9bc9	checkpoint			0	candidate
+unseen__9bc9d655	2	9bc9d655/init_9bc9	port			0	baseline
+unseen__9bc9d655	3	9bc9d655/port_on_9bc9d655	port			0	baseline
+z_dragapult_dreepy_petit__0904	1	0904/p1_c1_SWA	swa		63.5	16	candidate
+z_dragapult_dreepy_petit__0904	2	0904/cand0904R1	checkpoint		61.8	16	candidate
+z_dragapult_dreepy_petit__0904	3	0904/c0904R1	checkpoint			0	candidate
+z_dragapult_dreepy_petit__0904	4	0904/init_0904	port			0	baseline
+z_ogerpon_toolbox_miwa__e1d7	1	e1d7/candE1D7S3	checkpoint		39.7	16	candidate
+z_ogerpon_toolbox_miwa__e1d7	2	e1d7/lrsweep_a4_lr1e-5_anneal_accum4_SWA	swa		39.1	16	candidate
+z_ogerpon_toolbox_miwa__e1d7	3	e1d7/candE1D7S0	checkpoint		38.4	16	candidate
+z_ogerpon_toolbox_miwa__e1d7	4	e1d7/lrsweep_a2_lr3e-5_anneal_SWA	swa		38.4	16	candidate

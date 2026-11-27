@@ -280,6 +280,30 @@ def pull_train_log(run):
     return open(loc, encoding="utf-8", errors="ignore").read() if os.path.exists(loc) else ""
 
 
+def registry_add(c, parent_name, rnd):
+    """每个候选都进登记簿：族谱、配方、bank 胜率、闸门结论。"""
+    payload = dict(
+        name=c["name"], kind=c["kind"], bin=c["bin"], deck=DECK,
+        agent_dir=f"build/agents/{c['name']}",
+        lineage=dict(round=rnd, lineage=c["i"], parent=parent_name,
+                     anchor_mode="last-best", slack_pp=ANCHOR_SLACK_PP),
+        recipe=dict(init=parent_name, lr=LR, steps=STEPS, split=f"{BREAKPOINTS}×{int(STEPS/BREAKPOINTS)}",
+                    kl_coef=KL_COEF, league_pct=LEAGUE_PCT),
+        strength=dict(bank=dict(wr=round(c["w"], 2) if c.get("w") is not None else None,
+                                n=BANK_N, seed=EVAL_SEED)),
+        gate=dict(pp=GATE_PP, need=round(c.get("need", 0), 2), passed=bool(c.get("ok"))),
+        status="promoted" if c.get("ok") else "candidate",
+    )
+    if DP:
+        log(f"  [dry] registry add {c['name']} (father={parent_name})")
+        return
+    r = subprocess.run([PY, "tools/model_registry.py", "add", "--json",
+                        json.dumps(payload, ensure_ascii=False)],
+                       env=ENV, capture_output=True, text=True)
+    if r.returncode != 0:
+        log(f"  ⚠️ 登记失败 {c['name']}: {(r.stderr or '')[-200:]}")
+
+
 def swa(bins, name):
     out = f"models/ppo/{name}.bin"
     if DP:
@@ -463,6 +487,7 @@ def round_select(rnd, lineages, state):
         c["need"], c["ok"] = need, ok
         log(f"    候选 {c['name']:22s} {c['kind']:3s} w={c['w']:6.2f}  晋级线 {base_txt}={need:6.2f}  "
             f"{'✅' if ok else '❌'}")
+        registry_add(c, lineages[c["i"]][0], rnd)
         if ok:
             promoted.append(c)
     promoted.sort(key=lambda x: -x["w"])
