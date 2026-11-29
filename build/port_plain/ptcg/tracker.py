@@ -25,6 +25,11 @@ from .effects import EffectTracker
 _MOVE_CARD = 6
 _AREA_HAND = 2
 _AREA_DECK = 1
+_DRAW = 4
+_DRAW_REVERSE = 5
+_SHUFFLE = 0
+_DEVOLVE = 13
+_MAX_TOP = 3
 
 
 def _visible_player_cards(player: dict) -> Counter:
@@ -57,6 +62,8 @@ class InfoTracker:
         # until learned or after an unknown card enters the prize zone
         self.my_prize_known: Counter | None = None
         self.effects = EffectTracker()      # lingering-effect state (v4 obs)
+        self.top_ids: list[int] = []        # known top, index 0 == top
+        self.top_turn: int | None = None    # turn when the top was last set
         self._last_obs: dict | None = None
 
     def clone(self) -> "InfoTracker":
@@ -70,6 +77,8 @@ class InfoTracker:
         t.my_prize_known = None if self.my_prize_known is None \
             else Counter(self.my_prize_known)
         t.effects = self.effects.clone()
+        t.top_ids = list(self.top_ids)
+        t.top_turn = self.top_turn
         t._last_obs = self._last_obs
         return t
 
@@ -92,6 +101,45 @@ class InfoTracker:
             elif from_area == _AREA_DECK:
                 self.opp_known_deck.pop(serial, None)
 
+    def _consume_top(self, logs: list[dict], you: int, turn=None) -> None:
+        """Maintain the known top of OUR deck from public logs.
+
+        Clear-on-doubt: any non-draw exit, shuffle, redacted move-in, or
+        draw that contradicts top_ids[0] wipes the stack. This is the
+        reference deck-top state machine, self-side only.
+        """
+        top = self.top_ids
+        for lg in logs:
+            if lg.get("playerIndex") != you:
+                continue
+            t = lg.get("type")
+            cid = lg.get("cardId")
+            fA, tA = lg.get("fromArea"), lg.get("toArea")
+            if t in (_MOVE_CARD, 7):
+                if fA == _AREA_DECK:
+                    top.clear()
+                    self.top_turn = None
+                elif tA == _AREA_DECK:
+                    if t == 7 or cid is None or int(cid) <= 0:
+                        top.clear()
+                        self.top_turn = None
+                    else:
+                        top.insert(0, int(cid))
+                        self.top_turn = turn
+                        del top[_MAX_TOP:]
+            elif t == _DRAW:
+                if top:
+                    if cid is not None and int(cid) > 0 and int(cid) != top[0]:
+                        top.clear()
+                        self.top_turn = None
+                    else:
+                        top.pop(0)
+                        if not top:
+                            self.top_turn = None
+            elif t in (_SHUFFLE, _DRAW_REVERSE, _DEVOLVE):
+                top.clear()
+                self.top_turn = None
+
     # ---------------------------------------------------------------- update
     def update(self, obs: dict) -> None:
         """Consume one observation (dict form, as the agent receives it)."""
@@ -100,6 +148,7 @@ class InfoTracker:
             return
         you = cur["yourIndex"]
         self._consume_logs(obs.get("logs") or [], 1 - you)
+        self._consume_top(obs.get("logs") or [], you, cur.get("turn"))
         self._maintain_prize_knowledge(obs.get("logs") or [], you)
         self.effects.update(obs)
         self._last_obs = obs

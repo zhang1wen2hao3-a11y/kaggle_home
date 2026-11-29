@@ -209,6 +209,7 @@ class SearchAgent:
         self.tracker = None
         self.forced_run = 0
         self.evals = 0        # model forwards since reset (telemetry)
+        self.attack_seen = False   # diagnostic: rollout reached a legal attack option
 
     @staticmethod
     def _load_guess_pool(data_dir=None):
@@ -444,6 +445,8 @@ class SearchAgent:
             seat = cur["yourIndex"]
             trs[seat].update(obs)
             sel = obs["select"]
+            if any(int(o.get("type", -1)) == 13 for o in (sel.get("option") or [])):
+                self.attack_seen = True
             fa = self._forced(sel)
             ans = fa if fa is not None \
                 else self._decompose(obs, trs[seat], 0, sample=True, temp=1.0)
@@ -469,6 +472,7 @@ class SearchAgent:
         if obs_dict.get("select") is None:
             self.tracker = InfoTracker(self.deck)
             self.forced_run = 0
+            self.attack_seen = False
             return list(self.deck)
         sel = obs_dict["select"]
         if self.tracker is None:

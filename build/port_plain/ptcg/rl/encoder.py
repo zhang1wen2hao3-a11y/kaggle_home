@@ -399,6 +399,23 @@ def encode(row: np.ndarray, obs: dict, picked: list[int],
     g[GlobF.OPP_PRIZES] = len(opp["prize"]) / 6.0
     g[GlobF.MY_DECK] = me["deckCount"] / 60.0
     g[GlobF.OPP_DECK] = opp["deckCount"] / 60.0
+    # deck-top features (public-information tracker; no hidden deck order)
+    _top = list(getattr(tracker, "top_ids", []) or [])
+    if _top:
+        _T = _tables()
+        _top_id = int(_top[0])
+        g[GlobF.TOP_KNOWN] = 1.0
+        _active = (me.get("active") or [None])[0]
+        _energies = (_active or {}).get("energies") or []
+        _att = _energy_counts(_energies)
+        _total = len(_energies)
+        _aids = [int(_T["top_attacks"][_top_id, k]) for k in range(4)]
+        _aids = [a for a in _aids if a]
+        if _aids:
+            g[GlobF.TOP_IS_ATTACK] = 1.0
+            if any(_deficit(_T, _att, _total, a) == 0 for a in _aids):
+                g[GlobF.TOP_AFFORDABLE] = 1.0
+        g[GlobF.TOP_SET_THIS_TURN] = float(getattr(tracker, "top_turn", None) == turn_now)
     g[GlobF.MY_HAND] = me["handCount"] / 20.0
     g[GlobF.OPP_HAND] = opp["handCount"] / 20.0
     g[GlobF.MY_BENCH] = len(me["bench"]) / 5.0

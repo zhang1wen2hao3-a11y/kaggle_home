@@ -166,6 +166,7 @@ def main() -> int:
     ap.add_argument("--only-agent", default="", help="只训 agent 正则匹配的帧")
     ap.add_argument("--winners-only", action="store_true", help="只训赢家帧（需 meta.won）")
     ap.add_argument("--x-dat", default=None, help="X 的流式 float32 文件（默认与 --npz 同名 .f32）")
+    ap.add_argument("--weights", default="", help="per-frame sample weight .npy（长度=帧数）")
     ap.add_argument("--shuffle-blocks", type=int, default=256,
                     help="打乱顺序时以多少帧为一块（0=逐帧全随机）。"
                          "memmap 上逐帧乱序会让每批 256 行散落在 8.8 GB 里，"
@@ -175,6 +176,13 @@ def main() -> int:
                     help="只用最多这么多帧（均匀跨整个时间轴抽样）。0=全用。"
                          "本机磁盘只有 ~36 MB/s，202k 帧一个 epoch 就要 55 分钟；"
                          "限到 60k 约 7 分钟，且内存抖动小得多")
+    ap.add_argument("--freeze-backbone", action="store_true",
+                    help="冻结骨干，只训策略头（--train-prefixes）。开局 BC 用它："
+                         "4.55M 里策略头只占 ~0.49M（opt_* + q_mlp + score_mlp）")
+    ap.add_argument("--train-prefixes",
+                    default="opt_type_emb,opt_card,opt_attack,q_mlp,score_mlp",
+                    help="--freeze-backbone 时**可训练**的顶层模块前缀（逗号分隔）。"
+                         "q_mlp+score_mlp = logits 打分链；opt_* = 选项/牌/招式嵌入")
     ap.add_argument("--train-eval-n", type=int, default=8000,
                     help="每轮在 train 上抽多少帧算指标（-1=全量）")
     a = ap.parse_args()
@@ -188,6 +196,12 @@ def main() -> int:
     if not xdat.exists():
         raise SystemExit(f"✗ 缺 {xdat}（物化时流式写出的 X）")
     X = np.memmap(xdat, dtype=np.float32, mode="r", shape=(len(y), row_w))
+    w_all = np.ones(len(y), dtype=np.float32)
+    if a.weights:
+        w_all = np.load(a.weights).astype(np.float32)
+        if w_all.shape != (len(y),):
+            raise SystemExit(f"✗ weights 形状 {w_all.shape} != ({len(y)},)")
+        print(f"weights: mean={w_all.mean():.2f} max={w_all.max():.2f} >1={int((w_all>1).sum()):,}")
     import re as _re
     ok = np.ones(len(y), dtype=bool)
     if a.only_deck:
@@ -218,6 +232,28 @@ def main() -> int:
           f"页缓存可回收，但别和评测同时跑）")
 
     policy = build_policy(dev, a.agent or None)
+
+    if a.freeze_backbone:
+        keep = tuple(x.strip() for x in a.train_prefixes.split(",") if x.strip())
+        if not keep:
+            raise SystemExit("✗ --freeze-backbone 需要非空 --train-prefixes")
+        n_tr = n_fr = 0
+        seen_top = set()
+        for name, prm in policy.named_parameters():
+            top = name.split(".")[0]
+            seen_top.add(top)
+            if top in keep:
+                prm.requires_grad_(True)
+                n_tr += prm.numel()
+            else:
+                prm.requires_grad_(False)
+                n_fr += prm.numel()
+        miss = [k for k in keep if k not in seen_top]
+        if miss:
+            raise SystemExit(f"✗ --train-prefixes 里有不存在的模块: {miss}")
+        if n_tr == 0:
+            raise SystemExit("✗ 可训练参数为 0")
+        print(f"冻结骨干：可训练 {n_tr:,}（{n_tr/(n_tr+n_fr)*100:.1f}%）/ 冻结 {n_fr:,}")
 
     # ── 一次性校验：目标动作合法性（**只用端口权重**，与物化时的过滤规则一致）
     #    绝不能用训练中不断变化的权重来判断，否则同一帧会时而保留时而丢弃。
@@ -258,7 +294,8 @@ def main() -> int:
                   ensure_ascii=False, indent=1)
         return 0
 
-    opt = torch.optim.AdamW(policy.parameters(), lr=a.lr, weight_decay=a.wd)
+    torch_params = [p_ for p_ in policy.parameters() if p_.requires_grad]
+    opt = torch.optim.AdamW(torch_params, lr=a.lr, weight_decay=a.wd)
     steps_per_ep = max(1, len(tr) // a.bs)
     sched = torch.optim.lr_scheduler.OneCycleLR(
         opt, max_lr=a.lr, total_steps=max(1, steps_per_ep * a.epochs), pct_start=0.15)
@@ -280,12 +317,13 @@ def main() -> int:
             xb = torch.from_numpy(np.asarray(X[idx])).to(dev)
             yb = torch.from_numpy(y[idx].astype(np.int64)).to(dev)
             lg = policy.forward_eval(xb)[0]
-            loss = F.cross_entropy(lg, yb)
+            wb = torch.from_numpy(w_all[idx]).to(dev)
+            loss = (F.cross_entropy(lg, yb, reduction="none") * wb).sum() / wb.sum().clamp_min(1e-8)
             if not torch.isfinite(loss):
                 raise SystemExit(f"✗ loss 非有限值（{loss.item()}），检查数据/编码")
             opt.zero_grad(set_to_none=True)
             loss.backward()
-            torch.nn.utils.clip_grad_norm_(policy.parameters(), 1.0)
+            torch.nn.utils.clip_grad_norm_(torch_params, 1.0)
             opt.step()
             sched.step()
             run += loss.item()
@@ -310,6 +348,8 @@ def main() -> int:
                               winners=bool(a.winners_only)),
                    n_train=int(len(tr)), n_val=int(len(va)), epochs=a.epochs,
                    lr=a.lr, bs=a.bs, archs=sorted(set(arch.tolist())),
+                   frozen=bool(a.freeze_backbone),
+                   train_prefixes=(a.train_prefixes if a.freeze_backbone else "all"),
                    baseline=base, best=best_ep, out=str(out)),
               open(str(out) + ".json", "w"), ensure_ascii=False, indent=1)
     print("下一步：")

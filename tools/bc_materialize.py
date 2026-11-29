@@ -135,7 +135,7 @@ def load_agent(device: str) -> SearchAgent:
 
 
 def iter_game_frames(path: pathlib.Path, agents_pool: dict, want_seats=None, keep_fn=None,
-                     fast=False):
+                     fast=False, early_turns=0):
     """按帧序推进 tracker，产出 (seat, obs, act, logits_1d, n_opt)。
 
     用 agent.agent(obs) 推进内部状态（强制选择/forced_run 与生产完全一致），
@@ -144,6 +144,13 @@ def iter_game_frames(path: pathlib.Path, agents_pool: dict, want_seats=None, kee
     fast=True：走**免前向**路径（见下方注释的两条等价依据）。它与默认路径
     产出的 (X, y, n_opt, remap) 应当逐字节一致 —— 用 tools/bc_materialize.py
     自带的自检（--self-check）验证，不要凭感觉。
+
+    early_turns=N>0：只保留**该座位前 N 个回合**的帧（开局窗口）。
+      回合序取 obs["current"]["turn"] 在该座位首次出现的次序（0 起算）——
+      引擎的 turn 是全局计数，两个座位各自看到 1,3,5… 与 2,4,6…，
+      用"首次出现次序"才能对齐"我的第 k 个回合"。
+      ⚠️ 被窗口丢弃的帧**仍然推进** tracker/forced_run（状态是累积的），
+      否则后续帧的编码会错位。
     """
     import hashlib as _hl
     d = json.loads(path.read_text())
@@ -158,6 +165,8 @@ def iter_game_frames(path: pathlib.Path, agents_pool: dict, want_seats=None, kee
             if isinstance(act0, list) and len(act0) == 60:
                 deck8[k] = _hl.sha256(",".join(str(x) for x in sorted(act0)).encode()).hexdigest()[:8]
     rew = d.get("rewards") or [0, 0]
+    seen_turn = [set(), set()]              # 该座位已见过的全局 turn 值
+    turn_ord = [0, 0]                       # 当前帧属于该座位的第几个回合（0 起算）
     for ag_ in agents_pool.values():        # 每局只 reset，不重建（重建是主要开销）
         ag_.agent(dict(select=None))
     out = []
@@ -185,8 +194,15 @@ def iter_game_frames(path: pathlib.Path, agents_pool: dict, want_seats=None, kee
                     a.forced_run += 1
                 else:
                     a.forced_run = 0
+                if early_turns > 0:
+                    tt = int(((call.get("current") or {}).get("turn")) or 0)
+                    if tt not in seen_turn[j]:
+                        seen_turn[j].add(tt)
+                        turn_ord[j] = len(seen_turn[j]) - 1
                 n_opt = len(sel.get("option") or [])
                 if n_opt <= 1:
+                    continue
+                if early_turns > 0 and turn_ord[j] >= early_turns:
                     continue
                 if keep_fn is not None and not keep_fn(j, t):
                     continue
@@ -216,8 +232,15 @@ def iter_game_frames(path: pathlib.Path, agents_pool: dict, want_seats=None, kee
 
             a.agent(call)                   # 推进 tracker / forced_run
             sel = call.get("select") or {}
+            if early_turns > 0:
+                tt = int(((call.get("current") or {}).get("turn")) or 0)
+                if tt not in seen_turn[j]:
+                    seen_turn[j].add(tt)
+                    turn_ord[j] = len(seen_turn[j]) - 1
             n_opt = len(sel.get("option") or [])
             if n_opt <= 1:
+                continue
+            if early_turns > 0 and turn_ord[j] >= early_turns:
                 continue
             encode_row = a.row[0]
             from ptcg.rl.encoder import encode
@@ -269,6 +292,9 @@ def main() -> int:
                     help="--self-check 至少要比对多少帧")
     ap.add_argument("--self-check", action="store_true",
                     help="在 --max-games 指定的局上同时跑两条路径并逐帧比对（不落盘）")
+    ap.add_argument("--early-turns", type=int, default=0,
+                    help="只保留每个座位前 N 个回合的帧（开局窗口，0=全部）。"
+                         "回合序取 obs.current.turn 在该座位的首次出现次序")
     ap.add_argument("--shuffle-games", action="store_true",
                     help="随机打散局序再取前 --max-games 局（避免总是取时间最早的 N 局）")
     a = ap.parse_args()
@@ -424,8 +450,10 @@ def main() -> int:
     if a.materialize:
         import numpy as _np
         todo = paths[: a.max_games] if a.max_games else paths
-        print(f"\n物化：{len(todo)} 局，device={a.device}")
+        print(f"\n物化：{len(todo)} 局，device={a.device}"
+              + (f"，开局窗口 前 {a.early_turns} 回合" if a.early_turns else ""))
         ys, ns, archs, splits, decks, agents_c, wons = [], [], [], [], [], [], []
+        files_c, steps_c, seats_c = [], [], []
         xdat = (ROOT / a.out).with_suffix(".f32")
         xf = open(xdat, "wb")
         nframes = 0
@@ -443,7 +471,8 @@ def main() -> int:
             sp = split_of(rel, a.val_pct)
             try:
                 recs, _ = iter_game_frames(pth, pool, keep_fn=make_keep(rel),
-                                           fast=a.no_policy_scan)
+                                           fast=a.no_policy_scan,
+                                           early_turns=a.early_turns)
             except Exception as e:                     # noqa: BLE001
                 print(f"  [{n}/{len(todo)}] {rel} 失败 {type(e).__name__}")
                 continue
@@ -460,6 +489,7 @@ def main() -> int:
                 xf.write(row.astype(_np.float32, copy=False).tobytes()); nframes += 1
                 ys.append(act0); ns.append(n_opt)
                 decks.append(dk); agents_c.append(ag_); wons.append(wn)
+                files_c.append(rel); steps_c.append(t); seats_c.append(seat)
                 archs.append(deck_archetype(dk)); splits.append(sp)
                 keep_n += 1
             if n % 10 == 0 or n == len(todo):
@@ -472,6 +502,8 @@ def main() -> int:
         out = ROOT / a.out
         out.parent.mkdir(parents=True, exist_ok=True)
         _np.savez_compressed(out, y=y, nopt=nopt, arch=arch, split=split,
+                             src_file=_np.array(files_c), step=_np.array(steps_c, dtype=_np.int32),
+                             seat=_np.array(seats_c, dtype=_np.int8),
                              deck=_np.array(decks), agent=_np.array(agents_c),
                              won=_np.array(wons, dtype=_np.int8))
         print(f"\n写入 {out}（元数据）+ {xdat.name}（X 流式，{nframes:,}x{row_w} f32，"                        f"{nframes*row_w*4/2**30:.2f} GB）")

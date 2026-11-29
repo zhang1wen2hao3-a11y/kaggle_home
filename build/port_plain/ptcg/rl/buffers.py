@@ -180,7 +180,12 @@ class GlobF:
     MY_ACTIVE_IN_DANGER_P1 = 51  # ...with one more energy
     OPP_ACTIVE_IN_DANGER = 52    # my active can KO theirs now
     OPP_ACTIVE_IN_DANGER_P1 = 53
-    # 54..63 reserved
+    # deck-top (Slowking/Seek Inspiration)
+    TOP_KNOWN = 54          # 1 if our top card is legally known
+    TOP_IS_ATTACK = 55      # top card has a usable attack
+    TOP_AFFORDABLE = 56     # that attack is affordable with current active energy
+    TOP_SET_THIS_TURN = 57  # top was set this turn
+    # 58..63 reserved
 
 class DecInt:
     SELECT_TYPE = 0
