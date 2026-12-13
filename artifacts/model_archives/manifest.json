@@ -1,0 +1,266 @@
+{
+ "archives": [
+  {
+   "agent": "cand0904R1",
+   "archive": "artifacts/model_archives/cand0904R1_agent.tar.gz",
+   "archive_sha256": "0afe605ef286dd2d56038e1a6367e149eac574eb41e7d0271be7ad0c8472df09",
+   "archive_bytes": 17973442,
+   "model_sha256": "4b5036ae8e96db4b09c8ccad0cf633b824c16bb0b2535a81d1227a49111c25f0",
+   "deck_sha256": "74058148f6ee56108221926ebe99b4c33cb67ba8b8410f4b432245e323abd590",
+   "members": [
+    {
+     "name": "cand0904R1",
+     "type": "dir",
+     "size": 0,
+     "link": ""
+    },
+    {
+     "name": "cand0904R1/EN_Card_Data.csv",
+     "type": "symlink",
+     "size": 0,
+     "link": "../../port_plain/EN_Card_Data.csv"
+    },
+    {
+     "name": "cand0904R1/data",
+     "type": "symlink",
+     "size": 0,
+     "link": "../../port_plain/data"
+    },
+    {
+     "name": "cand0904R1/cg",
+     "type": "symlink",
+     "size": 0,
+     "link": "../../port_plain/cg"
+    },
+    {
+     "name": "cand0904R1/model.pt",
+     "type": "file",
+     "size": 20080976,
+     "link": ""
+    },
+    {
+     "name": "cand0904R1/r2e_manifest.json",
+     "type": "symlink",
+     "size": 0,
+     "link": "../../port_plain/r2e_manifest.json"
+    },
+    {
+     "name": "cand0904R1/ptcg",
+     "type": "symlink",
+     "size": 0,
+     "link": "../../port_plain/ptcg"
+    },
+    {
+     "name": "cand0904R1/deck.csv",
+     "type": "file",
+     "size": 252,
+     "link": ""
+    },
+    {
+     "name": "cand0904R1/persistence_fixtures.json",
+     "type": "file",
+     "size": 310,
+     "link": ""
+    },
+    {
+     "name": "cand0904R1/main.py",
+     "type": "symlink",
+     "size": 0,
+     "link": "../../port_plain/main.py"
+    }
+   ]
+  },
+  {
+   "agent": "cand26c6M",
+   "archive": "artifacts/model_archives/cand26c6M_agent.tar.gz",
+   "archive_sha256": "7db6f40057289cb6dcc270e76eab2866afafd1c048be0c792aa4c443e2200163",
+   "archive_bytes": 17980848,
+   "model_sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+   "deck_sha256": "eacc527033c8bc0a34206f64e42289f06c5228676594ca3d643596819b17c848",
+   "members": [
+    {
+     "name": "cand26c6M",
+     "type": "dir",
+     "size": 0,
+     "link": ""
+    },
+    {
+     "name": "cand26c6M/EN_Card_Data.csv",
+     "type": "symlink",
+     "size": 0,
+     "link": "../../port_plain/EN_Card_Data.csv"
+    },
+    {
+     "name": "cand26c6M/data",
+     "type": "symlink",
+     "size": 0,
+     "link": "../../port_plain/data"
+    },
+    {
+     "name": "cand26c6M/cg",
+     "type": "symlink",
+     "size": 0,
+     "link": "../../port_plain/cg"
+    },
+    {
+     "name": "cand26c6M/model.pt",
+     "type": "file",
+     "size": 20080843,
+     "link": ""
+    },
+    {
+     "name": "cand26c6M/r2e_manifest.json",
+     "type": "symlink",
+     "size": 0,
+     "link": "../../port_plain/r2e_manifest.json"
+    },
+    {
+     "name": "cand26c6M/ptcg",
+     "type": "symlink",
+     "size": 0,
+     "link": "../../port_plain/ptcg"
+    },
+    {
+     "name": "cand26c6M/deck.csv",
+     "type": "file",
+     "size": 252,
+     "link": ""
+    },
+    {
+     "name": "cand26c6M/main.py",
+     "type": "symlink",
+     "size": 0,
+     "link": "../../port_plain/main.py"
+    }
+   ]
+  },
+  {
+   "agent": "cand9D6ER4",
+   "archive": "artifacts/model_archives/cand9D6ER4_agent.tar.gz",
+   "archive_sha256": "d4c9f12243a79ffe62be784947113b9eee3af2a365fd0c9adb07050e2c38b825",
+   "archive_bytes": 17980647,
+   "model_sha256": "925932956361bb6e878094df1146ff269a481013cdc586e30c2f558779f917b0",
+   "deck_sha256": "1a990556e3537e3215eca66eea4bf1b95f465c5bbf63c45b31edba7975b86f6e",
+   "members": [
+    {
+     "name": "cand9D6ER4",
+     "type": "dir",
+     "size": 0,
+     "link": ""
+    },
+    {
+     "name": "cand9D6ER4/EN_Card_Data.csv",
+     "type": "symlink",
+     "size": 0,
+     "link": "../../port_plain/EN_Card_Data.csv"
+    },
+    {
+     "name": "cand9D6ER4/data",
+     "type": "symlink",
+     "size": 0,
+     "link": "../../port_plain/data"
+    },
+    {
+     "name": "cand9D6ER4/cg",
+     "type": "symlink",
+     "size": 0,
+     "link": "../../port_plain/cg"
+    },
+    {
+     "name": "cand9D6ER4/model.pt",
+     "type": "file",
+     "size": 20080976,
+     "link": ""
+    },
+    {
+     "name": "cand9D6ER4/r2e_manifest.json",
+     "type": "symlink",
+     "size": 0,
+     "link": "../../port_plain/r2e_manifest.json"
+    },
+    {
+     "name": "cand9D6ER4/ptcg",
+     "type": "symlink",
+     "size": 0,
+     "link": "../../port_plain/ptcg"
+    },
+    {
+     "name": "cand9D6ER4/deck.csv",
+     "type": "file",
+     "size": 261,
+     "link": ""
+    },
+    {
+     "name": "cand9D6ER4/main.py",
+     "type": "symlink",
+     "size": 0,
+     "link": "../../port_plain/main.py"
+    }
+   ]
+  },
+  {
+   "agent": "candf5f8E",
+   "archive": "artifacts/model_archives/candf5f8E_agent.tar.gz",
+   "archive_sha256": "75e4d6f36f3c864dc6077c445e0cd21ec81c7d28b45c9318392c83b7f433ca4b",
+   "archive_bytes": 17981426,
+   "model_sha256": "5cbdea4f8455056c5d500deeeabd264e7d16f4e4dcb80471164d69d77d54768d",
+   "deck_sha256": "e6dc1181e7bb1f6fa5c412804bd36404f992be8dd76793257149932b2cc49d08",
+   "members": [
+    {
+     "name": "candf5f8E",
+     "type": "dir",
+     "size": 0,
+     "link": ""
+    },
+    {
+     "name": "candf5f8E/EN_Card_Data.csv",
+     "type": "symlink",
+     "size": 0,
+     "link": "../../port_plain/EN_Card_Data.csv"
+    },
+    {
+     "name": "candf5f8E/data",
+     "type": "symlink",
+     "size": 0,
+     "link": "../../port_plain/data"
+    },
+    {
+     "name": "candf5f8E/cg",
+     "type": "symlink",
+     "size": 0,
+     "link": "../../port_plain/cg"
+    },
+    {
+     "name": "candf5f8E/model.pt",
+     "type": "file",
+     "size": 20080843,
+     "link": ""
+    },
+    {
+     "name": "candf5f8E/r2e_manifest.json",
+     "type": "symlink",
+     "size": 0,
+     "link": "../../port_plain/r2e_manifest.json"
+    },
+    {
+     "name": "candf5f8E/ptcg",
+     "type": "symlink",
+     "size": 0,
+     "link": "../../port_plain/ptcg"
+    },
+    {
+     "name": "candf5f8E/deck.csv",
+     "type": "file",
+     "size": 261,
+     "link": ""
+    },
+    {
+     "name": "candf5f8E/main.py",
+     "type": "symlink",
+     "size": 0,
+     "link": "../../port_plain/main.py"
+    }
+   ]
+  }
+ ]
+}
