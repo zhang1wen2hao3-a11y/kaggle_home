@@ -1,0 +1,123 @@
+{
+ "n": 3200,
+ "counts": {
+  "A": 800,
+  "B": 800,
+  "C": 800,
+  "D": 800
+ },
+ "scores": {
+  "A": {
+   "score": 0.59375,
+   "ci": [
+    0.5612499999999999,
+    0.62625
+   ],
+   "opponents": {
+    "cand7e39S": 0.54,
+    "candE1D7R4": 0.515,
+    "cand9D6ER4": 0.705,
+    "cand3EAAR1": 0.615
+   },
+   "raw_win": 0.59375,
+   "draws": 0
+  },
+  "B": {
+   "score": 0.259375,
+   "ci": [
+    0.23125,
+    0.288125
+   ],
+   "opponents": {
+    "cand7e39S": 0.2275,
+    "candE1D7R4": 0.19,
+    "cand9D6ER4": 0.415,
+    "cand3EAAR1": 0.205
+   },
+   "raw_win": 0.25625,
+   "draws": 5
+  },
+  "C": {
+   "score": 0.62625,
+   "ci": [
+    0.5950000000000001,
+    0.6575
+   ],
+   "opponents": {
+    "cand7e39S": 0.795,
+    "candE1D7R4": 0.745,
+    "cand9D6ER4": 0.475,
+    "cand3EAAR1": 0.49
+   },
+   "raw_win": 0.62625,
+   "draws": 0
+  },
+  "D": {
+   "score": 0.5075,
+   "ci": [
+    0.47625,
+    0.5387500000000001
+   ],
+   "opponents": {
+    "cand7e39S": 0.635,
+    "candE1D7R4": 0.76,
+    "cand9D6ER4": 0.43,
+    "cand3EAAR1": 0.205
+   },
+   "raw_win": 0.5075,
+   "draws": 0
+  }
+ },
+ "comparisons": {
+  "B": {
+   "delta_pp": -33.4375,
+   "ci_pp": [
+    -37.875,
+    -28.937500000000004
+   ],
+   "per_opponent_pp": [
+    -31.25,
+    -32.5,
+    -28.999999999999996,
+    -41.0
+   ]
+  },
+  "C": {
+   "delta_pp": 3.2499999999999973,
+   "ci_pp": [
+    -1.375000000000004,
+    7.750000000000012
+   ],
+   "per_opponent_pp": [
+    25.5,
+    23.0,
+    -23.0,
+    -12.5
+   ],
+   "positive_opponents": 2,
+   "worst_opponent_pp": -23.0,
+   "screen": "SCREEN_POSITIVE",
+   "matchup_risk": true
+  },
+  "D": {
+   "delta_pp": -8.625000000000005,
+   "ci_pp": [
+    -13.125000000000004,
+    -4.125000000000001
+   ],
+   "per_opponent_pp": [
+    9.499999999999996,
+    24.5,
+    -27.499999999999996,
+    -41.0
+   ],
+   "positive_opponents": 2,
+   "worst_opponent_pp": -41.0,
+   "screen": "SCREEN_NEGATIVE",
+   "matchup_risk": true
+  }
+ },
+ "integrity": {
+  "errors": 0
+ }
+}

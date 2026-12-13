@@ -1,0 +1,44 @@
+{
+ "routes": [
+  {
+   "route": "BC / human-supervised",
+   "status": "CLOSURE_SUPPORTED_BY_NON_EVAL_EVIDENCE",
+   "evidence": "BTI/guardrail/offline negatives; eval defects do not erase"
+  },
+  {
+   "route": "PPO-FORMAL-1",
+   "status": "CLOSURE_EVIDENCE_WEAKENED",
+   "reason": "paired design invalid; independent effect not recovered"
+  },
+  {
+   "route": "PPO-DETACHED-MULTISEED-1",
+   "status": "CLOSURE_EVIDENCE_WEAKENED",
+   "reason": "paired CI invalid; +1.31pp not established independently"
+  },
+  {
+   "route": "P6-T1-I01",
+   "status": "CLOSURE_SUPPORTED_BY_NON_EVAL_EVIDENCE",
+   "reason": "+3pp not met; lifecycle gap limits strength"
+  },
+  {
+   "route": "KT01",
+   "status": "INSUFFICIENT_EVIDENCE_TO_REASSESS",
+   "reason": "R1 invalid, R2 aborted, no valid gameplay"
+  },
+  {
+   "route": "NEXTGEN-1A",
+   "status": "CLOSURE_EVIDENCE_WEAKENED",
+   "reason": "opponent reuse confirmed; qualification not reliable"
+  },
+  {
+   "route": "NEXTGEN-1B-A",
+   "status": "CLOSURE_STILL_SUPPORTED",
+   "reason": "Q screen negative; per-game opponent safe"
+  },
+  {
+   "route": "Search/SWA/fusion",
+   "status": "CLOSURE_SUPPORTED_BY_NON_EVAL_EVIDENCE",
+   "reason": "engine capability/complementarity/offline"
+  }
+ ]
+}

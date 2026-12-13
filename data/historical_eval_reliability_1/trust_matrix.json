@@ -1,0 +1,88 @@
+{
+ "evals": [
+  {
+   "eval_id": "E01",
+   "trust": "B_RECOVERABLE_AS_INDEPENDENT",
+   "execution": "NO_CONFIRMED_STATE_LEAK",
+   "pairing": "PAIRING_INVALID_UNVERIFIED_ENGINE_INITIAL_STATE",
+   "closure": "EVIDENCE_WEAKENED"
+  },
+  {
+   "eval_id": "E02",
+   "trust": "B_RECOVERABLE_AS_INDEPENDENT",
+   "execution": "NO_CONFIRMED_STATE_LEAK",
+   "pairing": "PAIRING_INVALID_UNVERIFIED_ENGINE_INITIAL_STATE",
+   "closure": "EVIDENCE_WEAKENED"
+  },
+  {
+   "eval_id": "E03",
+   "trust": "C_UNVERIFIED",
+   "execution": "FORMAL_LIFECYCLE_MISSING",
+   "pairing": "INDEPENDENT_OR_UNVERIFIED",
+   "closure": "SUPPORTED_BY_NON_EVAL"
+  },
+  {
+   "eval_id": "E04",
+   "trust": "D_INVALID",
+   "execution": "CONFIRMED_OPPONENT_REUSE",
+   "pairing": "NOT_APPLICABLE",
+   "closure": "EVIDENCE_WEAKENED"
+  },
+  {
+   "eval_id": "E05",
+   "trust": "A_WITH_SCOPE",
+   "execution": "PER_GAME_OPP",
+   "pairing": "NOT_APPLICABLE",
+   "closure": "SUPPORTED"
+  },
+  {
+   "eval_id": "E06",
+   "trust": "D_INVALID",
+   "execution": "NO_BATTLE_SEED",
+   "pairing": "PAIRING_INVALID",
+   "closure": "INSUFFICIENT"
+  },
+  {
+   "eval_id": "E07",
+   "trust": "D_INVALID",
+   "execution": "CONFIRMED_OPPONENT_TRACKER_REUSE",
+   "pairing": "NOT_APPLICABLE",
+   "closure": "EVIDENCE_WEAKENED"
+  },
+  {
+   "eval_id": "E08",
+   "trust": "D_INVALID",
+   "execution": "BUDGET_VIOLATION",
+   "pairing": "NOT_APPLICABLE",
+   "closure": "EVIDENCE_WEAKENED"
+  },
+  {
+   "eval_id": "E09",
+   "trust": "B_PARTIAL",
+   "execution": "EXECUTED_ON_MODIFIED_DEPENDENCY",
+   "pairing": "NOT_APPLICABLE",
+   "closure": "NOT_APPLICABLE"
+  },
+  {
+   "eval_id": "E10",
+   "trust": "A",
+   "execution": "RESETOPP_PASS",
+   "pairing": "NOT_APPLICABLE",
+   "closure": "NOT_APPLICABLE"
+  },
+  {
+   "eval_id": "E11",
+   "trust": "C",
+   "execution": "UNVERIFIED",
+   "pairing": "PAIRING_UNVERIFIED",
+   "closure": "SUPPORTED_BY_NON_EVAL"
+  },
+  {
+   "eval_id": "E12",
+   "trust": "C",
+   "execution": "UNVERIFIED",
+   "pairing": "UNVERIFIED",
+   "closure": "SUPPORTED_BY_NON_EVAL"
+  }
+ ]
+}

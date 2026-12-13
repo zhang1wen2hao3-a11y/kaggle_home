@@ -1,0 +1,13 @@
+{
+ "new_games": 0,
+ "battle_start": 0,
+ "model_forward": 0,
+ "optimizer": 0,
+ "remote": false,
+ "scanned_checkpoints": 165,
+ "unique_checkpoints": 98,
+ "wall": "NOT_MEASURED",
+ "cpu": "NOT_MEASURED",
+ "rss": "NOT_MEASURED",
+ "concurrency": 1
+}

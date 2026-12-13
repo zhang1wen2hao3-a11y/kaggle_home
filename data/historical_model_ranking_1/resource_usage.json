@@ -1,0 +1,17 @@
+{
+ "new_games": 0,
+ "battle_start": 0,
+ "model_forward": 0,
+ "optimizer": 0,
+ "remote": false,
+ "files_read": {
+  "model_select_results": 1500,
+  "choice_table_rows": 255,
+  "e01_rows": 4400,
+  "e02_rows": 8640
+ },
+ "wall": "NOT_MEASURED",
+ "cpu": "NOT_MEASURED",
+ "rss": "NOT_MEASURED",
+ "concurrency": 1
+}

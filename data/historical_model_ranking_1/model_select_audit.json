@@ -1,0 +1,80 @@
+{
+ "games": 1500,
+ "invalid": 0,
+ "first_player": {
+  "0": 1500
+ },
+ "seat": {
+  "0": 750,
+  "1": 750
+ },
+ "cells": 15,
+ "scores": {
+  "cand0904R1|cand0904R1": {
+   "n": 100,
+   "score": 0.45
+  },
+  "cand0904R1|cand3EAAR1": {
+   "n": 100,
+   "score": 0.63
+  },
+  "cand0904R1|cand7e39S": {
+   "n": 100,
+   "score": 0.42
+  },
+  "cand0904R1|cand9D6ER4": {
+   "n": 100,
+   "score": 0.65
+  },
+  "cand0904R1|candE1D7R4": {
+   "n": 100,
+   "score": 0.46
+  },
+  "cand26c6M|cand0904R1": {
+   "n": 100,
+   "score": 0.26
+  },
+  "cand26c6M|cand3EAAR1": {
+   "n": 100,
+   "score": 0.22
+  },
+  "cand26c6M|cand7e39S": {
+   "n": 100,
+   "score": 0.24
+  },
+  "cand26c6M|cand9D6ER4": {
+   "n": 100,
+   "score": 0.32
+  },
+  "cand26c6M|candE1D7R4": {
+   "n": 100,
+   "score": 0.27
+  },
+  "cand9D6ER4|cand0904R1": {
+   "n": 100,
+   "score": 0.31
+  },
+  "cand9D6ER4|cand3EAAR1": {
+   "n": 100,
+   "score": 0.42
+  },
+  "cand9D6ER4|cand7e39S": {
+   "n": 100,
+   "score": 0.82
+  },
+  "cand9D6ER4|cand9D6ER4": {
+   "n": 100,
+   "score": 0.38
+  },
+  "cand9D6ER4|candE1D7R4": {
+   "n": 100,
+   "score": 0.77
+  }
+ },
+ "execution": "cal_worker new SearchAgent/Opp per task; R.Runner; new Opp object",
+ "state_isolation": "NO_SHARED_OPP; new per task",
+ "model_identity": "manifest hashes present",
+ "deck_identity": "manifest hashes present",
+ "first_control": "ALL_FIRST_PLAYER_0; seat and first confounded",
+ "ranking": "MODEL_DECK_DESCRIPTIVE_ONLY"
+}

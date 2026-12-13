@@ -1,0 +1,23 @@
+{
+ "count": 2,
+ "candidates": [
+  {
+   "track": "B",
+   "model_id": "cand9D6ER4",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/cand9D6ER4/model.pt",
+   "sha256": "925932956361bb6e878094df1146ff269a481013cdc586e30c2f558779f917b0",
+   "deck": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/cand9D6ER4/deck.csv",
+   "why": "historical 54.0% mean on 15-cell, 82% vs 7e39, but 31% vs 0904; high variance; first-player fixed0",
+   "status": "EXPLORATORY_SCREENING_CANDIDATE"
+  },
+  {
+   "track": "B",
+   "model_id": "candf5f8E",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candf5f8E/model.pt",
+   "sha256": "5cbdea4f8455056c5d500deeeabd264e7d16f4e4dcb80471164d69d77d54768d",
+   "deck": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candf5f8E/deck.csv",
+   "why": "historical H2H f5f8 strong and same-deck +10.5pp; needs current-panel re-screen",
+   "status": "EXPLORATORY_SCREENING_CANDIDATE"
+  }
+ ]
+}

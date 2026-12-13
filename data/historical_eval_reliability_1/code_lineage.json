@@ -1,0 +1,14 @@
+{
+ "current_hashes": {
+  "contracts": "d250aabde50648ef60c6821214c175e21b5a9d303f67caa28196af32e528e82f",
+  "ppo3_runner": "fa56872ac6244cbd710a0f37947a40c2f684316e0b596acb959f757311af7137",
+  "mixed2_collect_worker": "df108fbf7d050c10c5e74684fec5e2ec45bd3363151fbd6ae4dc5384e0f14e79",
+  "nextgen1a_run": "13ac3b872ec13eb673b9fdb8871354308ec369ca6f0680e33d3f6635c25dfa09",
+  "nextgen1b_collect": "29d068423c41a87fa5ef9d4b9bfbf0d1a287fc7d92d582473b43d18ac3f1712b",
+  "search_agent": "983055db2b04f1183cdd32e96d0e6fc6c543356abb2a66542f8f914bbbb0c953",
+  "tracker": "b25858e1c5897a78d4ecea5ac0ed8cf41e70cbfd1aa2d9a3e55b71d8a12ff200"
+ },
+ "git_history": "NO_COMMITS_FOR_AUDITED_FILES",
+ "historical_source_versions": "UNAVAILABLE_FOR_EXACT_RUNS",
+ "status": "CURRENT_SOURCE_ONLY"
+}

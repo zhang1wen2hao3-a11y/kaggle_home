@@ -1,0 +1,19 @@
+{
+ "status": "DATA_GENERATION_VERIFIED_WITHIN_SCOPE",
+ "1A": {
+  "path": "dev/nextgen1a_run.py",
+  "opp_reuse": true,
+  "defect": "CONFIRMED_STATE_LEAKAGE",
+  "games": 128
+ },
+ "1B": {
+  "path": "dev/nextgen1b_collect.py",
+  "opp_reuse": false,
+  "per_task_opp": true,
+  "games": 3136,
+  "training_data_from_1A": false,
+  "evidence": "op=Opp(...) per collect item; separate data path"
+ },
+ "1B_Q_result": "Q_INCREMENTAL_RULE_VALUE_NOT_SUPPORTED",
+ "caveat": "opponent lifecycle safe in audited 1B path; random assignment/outcome labels not separately revalidated"
+}

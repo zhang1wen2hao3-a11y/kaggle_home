@@ -1,0 +1,19 @@
+{
+ "new_battle_start_actual": 3265,
+ "formal_completed": 3200,
+ "qualification_valid": 64,
+ "qualification_prebattle_error": 1,
+ "reserve_used": 1,
+ "global_after": 8479,
+ "global_cap": 8510,
+ "remote": false,
+ "nproc": 12,
+ "workers": 8,
+ "formal_wall_s": 1365.293,
+ "model_forward": "REAL_DEPLOYMENT_INFERENCE_ONLY",
+ "cpu_time": "NOT_MEASURED",
+ "peak_rss": "NOT_MEASURED",
+ "protocol_sha256": "e6061163ce306ed5ae15de0bffeebbfd7e6d59e08de0c7c65b084fe9d5a7ce22",
+ "tasks_sha256": "4f0d7488279fc83df5b885130108ffb256c20ffe9d297b711302df5fa2cb4acd",
+ "manifest_hash": "af25cd604658683a8853b92392c45606d06637b95ccc02ba1ec7be6515dfa0c5"
+}

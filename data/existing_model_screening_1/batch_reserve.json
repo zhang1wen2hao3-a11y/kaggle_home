@@ -1,0 +1,39 @@
+{
+ "phase": "reserve",
+ "requested": 1,
+ "completed": 1,
+ "error": 0,
+ "elapsed": 3.3835608959198,
+ "results": [
+  {
+   "game_id": "qual-repl-A-0-00",
+   "phase": "reserve",
+   "model_key": "A",
+   "model_id": "cand0904R1",
+   "model_sha256": "4b5036ae8e96db4b09c8ccad0cf633b824c16bb0b2535a81d1227a49111c25f0",
+   "deck_sha256": "74058148f6ee56108221926ebe99b4c33cb67ba8b8410f4b432245e323abd590",
+   "opponent_id": "cand7e39S",
+   "opponent_sha256": "a461c5bc867c83ec38fa81292f98f15dcb8dc782133aaed05e062268535e39d0",
+   "opponent_deck_sha256": "7f6427f32090f1daa0257eae7d11e096646c3944569524914ddd98140e2dacb0",
+   "worker_id": 0,
+   "execution_order": 0,
+   "planned_seat": 0,
+   "actual_seat": 0,
+   "planned_first": 0,
+   "actual_first": 0,
+   "result": 1,
+   "score": 0.0,
+   "status": "COMPLETED",
+   "invalid_reason": null,
+   "steps": 219,
+   "reset_evidence": {
+    "game_id": "qual-repl-A-0-00",
+    "learner_reset": 1,
+    "opponent_reset": 1
+   },
+   "learner_actions": 133,
+   "model_control": "MODEL_CONTROLLED",
+   "wall_s": 3.045
+  }
+ ]
+}

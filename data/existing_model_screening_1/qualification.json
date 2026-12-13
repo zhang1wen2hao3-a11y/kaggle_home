@@ -1,0 +1,19 @@
+{
+ "planned_qualification": 64,
+ "unique_records": 65,
+ "valid_completed": 64,
+ "errors": 1,
+ "error_details": [
+  [
+   "qual-A-0-00",
+   "ValueError('not enough values to unpack (expected 2, got 1)')"
+  ]
+ ],
+ "first_mismatch": 0,
+ "cells": 64,
+ "seat_counts": {
+  "0": 32,
+  "1": 32
+ },
+ "status": "PASS_64_VALID_AFTER_ONE_PREBATTLE_RETRY"
+}

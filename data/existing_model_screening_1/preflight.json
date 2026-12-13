@@ -1,0 +1,24 @@
+{
+ "pass": true,
+ "checks": {
+  "protocol_is_object": true,
+  "tasks_manifest": true,
+  "output_dir_absent": true,
+  "limits_present": true,
+  "task_budget": true,
+  "manifest_hash": true,
+  "runner_contract": true,
+  "score_contract": true,
+  "no_paired_without_verification": true
+ },
+ "counts": {
+  "debug": 0,
+  "canary": 64,
+  "formal": 3200,
+  "regression": 0,
+  "base": 0,
+  "adapter": 0,
+  "multi": 0,
+  "reserve": 0
+ }
+}

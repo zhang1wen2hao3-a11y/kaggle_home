@@ -1,0 +1,1563 @@
+{
+ "checkpoint_files": 165,
+ "extra_files": 4,
+ "unique_hashes": 98,
+ "duplicate_groups": {
+  "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b": [
+   {
+    "model_id": "REP3_R1_D",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/REP3_R1_D/model.pt",
+    "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+    "bytes": 20080843
+   },
+   {
+    "model_id": "a26c6m",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/a26c6m/model.pt",
+    "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+    "bytes": 20080843
+   },
+   {
+    "model_id": "cand26c6M",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/cand26c6M/model.pt",
+    "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+    "bytes": 20080843
+   },
+   {
+    "model_id": "init_0d5f",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_0d5f/model.pt",
+    "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+    "bytes": 20080843
+   },
+   {
+    "model_id": "init_4670",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_4670/model.pt",
+    "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+    "bytes": 20080843
+   },
+   {
+    "model_id": "init_6f99",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_6f99/model.pt",
+    "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+    "bytes": 20080843
+   },
+   {
+    "model_id": "init_7e79",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_7e79/model.pt",
+    "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+    "bytes": 20080843
+   },
+   {
+    "model_id": "init_b702",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_b702/model.pt",
+    "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+    "bytes": 20080843
+   },
+   {
+    "model_id": "init_ce0d",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_ce0d/model.pt",
+    "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+    "bytes": 20080843
+   },
+   {
+    "model_id": "init_dd63",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_dd63/model.pt",
+    "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+    "bytes": 20080843
+   },
+   {
+    "model_id": "pLabel",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/pLabel/model.pt",
+    "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+    "bytes": 20080843
+   },
+   {
+    "model_id": "pMulti",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/pMulti/model.pt",
+    "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+    "bytes": 20080843
+   },
+   {
+    "model_id": "pSearch",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/pSearch/model.pt",
+    "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+    "bytes": 20080843
+   },
+   {
+    "model_id": "probeSearchOfficial",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/probeSearchOfficial/model.pt",
+    "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+    "bytes": 20080843
+   },
+   {
+    "model_id": "ruleSlowkingTop",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/ruleSlowkingTop/model.pt",
+    "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+    "bytes": 20080843
+   },
+   {
+    "model_id": "teacherSlowkingLoop",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/teacherSlowkingLoop/model.pt",
+    "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+    "bytes": 20080843
+   },
+   {
+    "model_id": "weak_eps005_seed20261208",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/weak_eps005_seed20261208/model.pt",
+    "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+    "bytes": 20080843
+   }
+  ],
+  "3837ca47e4888acc7a48739147af8bca2179580864f0e46b847ccf4fa5f54b32": [
+   {
+    "model_id": "_pv_z_ogerpon_toolbox_miwa__07d9eaad",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/_pv_z_ogerpon_toolbox_miwa__07d9eaad/model.pt",
+    "sha256": "3837ca47e4888acc7a48739147af8bca2179580864f0e46b847ccf4fa5f54b32",
+    "bytes": 20080976
+   },
+   {
+    "model_id": "_pv_z_ogerpon_toolbox_miwa__126421da",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/_pv_z_ogerpon_toolbox_miwa__126421da/model.pt",
+    "sha256": "3837ca47e4888acc7a48739147af8bca2179580864f0e46b847ccf4fa5f54b32",
+    "bytes": 20080976
+   },
+   {
+    "model_id": "_pv_z_ogerpon_toolbox_miwa__41e3aa8b",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/_pv_z_ogerpon_toolbox_miwa__41e3aa8b/model.pt",
+    "sha256": "3837ca47e4888acc7a48739147af8bca2179580864f0e46b847ccf4fa5f54b32",
+    "bytes": 20080976
+   },
+   {
+    "model_id": "_pv_z_ogerpon_toolbox_miwa__517a4af5",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/_pv_z_ogerpon_toolbox_miwa__517a4af5/model.pt",
+    "sha256": "3837ca47e4888acc7a48739147af8bca2179580864f0e46b847ccf4fa5f54b32",
+    "bytes": 20080976
+   },
+   {
+    "model_id": "_pv_z_ogerpon_toolbox_miwa__92416507",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/_pv_z_ogerpon_toolbox_miwa__92416507/model.pt",
+    "sha256": "3837ca47e4888acc7a48739147af8bca2179580864f0e46b847ccf4fa5f54b32",
+    "bytes": 20080976
+   },
+   {
+    "model_id": "_pv_z_ogerpon_toolbox_miwa__e1d754a7",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/_pv_z_ogerpon_toolbox_miwa__e1d754a7/model.pt",
+    "sha256": "3837ca47e4888acc7a48739147af8bca2179580864f0e46b847ccf4fa5f54b32",
+    "bytes": 20080976
+   },
+   {
+    "model_id": "_pv_z_ogerpon_toolbox_miwa__e5c52a48",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/_pv_z_ogerpon_toolbox_miwa__e5c52a48/model.pt",
+    "sha256": "3837ca47e4888acc7a48739147af8bca2179580864f0e46b847ccf4fa5f54b32",
+    "bytes": 20080976
+   },
+   {
+    "model_id": "_pv_z_ogerpon_toolbox_miwa__eefc5702",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/_pv_z_ogerpon_toolbox_miwa__eefc5702/model.pt",
+    "sha256": "3837ca47e4888acc7a48739147af8bca2179580864f0e46b847ccf4fa5f54b32",
+    "bytes": 20080976
+   },
+   {
+    "model_id": "_pv_z_ogerpon_toolbox_miwa__f0f33b04",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/_pv_z_ogerpon_toolbox_miwa__f0f33b04/model.pt",
+    "sha256": "3837ca47e4888acc7a48739147af8bca2179580864f0e46b847ccf4fa5f54b32",
+    "bytes": 20080976
+   },
+   {
+    "model_id": "_pv_z_ogerpon_toolbox_miwa__f8ef6ba8",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/_pv_z_ogerpon_toolbox_miwa__f8ef6ba8/model.pt",
+    "sha256": "3837ca47e4888acc7a48739147af8bca2179580864f0e46b847ccf4fa5f54b32",
+    "bytes": 20080976
+   },
+   {
+    "model_id": "cE1D7R4",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/cE1D7R4/model.pt",
+    "sha256": "3837ca47e4888acc7a48739147af8bca2179580864f0e46b847ccf4fa5f54b32",
+    "bytes": 20080976
+   },
+   {
+    "model_id": "candE1D7R4",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candE1D7R4/model.pt",
+    "sha256": "3837ca47e4888acc7a48739147af8bca2179580864f0e46b847ccf4fa5f54b32",
+    "bytes": 20080976
+   }
+  ],
+  "cb83cac77be2af823c17740bd1dba348b9a581328b72a8feb2ce3e4fef2d50d9": [
+   {
+    "model_id": "a3eaa_lr2",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/a3eaa_lr2/model.pt",
+    "sha256": "cb83cac77be2af823c17740bd1dba348b9a581328b72a8feb2ce3e4fef2d50d9",
+    "bytes": 20081774
+   },
+   {
+    "model_id": "s0bf5_3eaa_lr2e4",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/s0bf5_3eaa_lr2e4/model.pt",
+    "sha256": "cb83cac77be2af823c17740bd1dba348b9a581328b72a8feb2ce3e4fef2d50d9",
+    "bytes": 20081774
+   }
+  ],
+  "e53bba56f76abe006ce77921137d0b476d9b49a5f70dfcc3bcde27d019231c49": [
+   {
+    "model_id": "bc_049c",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/bc_049c/model.pt",
+    "sha256": "e53bba56f76abe006ce77921137d0b476d9b49a5f70dfcc3bcde27d019231c49",
+    "bytes": 20078273
+   },
+   {
+    "model_id": "bc_07be",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/bc_07be/model.pt",
+    "sha256": "e53bba56f76abe006ce77921137d0b476d9b49a5f70dfcc3bcde27d019231c49",
+    "bytes": 20078273
+   },
+   {
+    "model_id": "bc_1917",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/bc_1917/model.pt",
+    "sha256": "e53bba56f76abe006ce77921137d0b476d9b49a5f70dfcc3bcde27d019231c49",
+    "bytes": 20078273
+   },
+   {
+    "model_id": "bc_3eaa",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/bc_3eaa/model.pt",
+    "sha256": "e53bba56f76abe006ce77921137d0b476d9b49a5f70dfcc3bcde27d019231c49",
+    "bytes": 20078273
+   },
+   {
+    "model_id": "bc_5b8f",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/bc_5b8f/model.pt",
+    "sha256": "e53bba56f76abe006ce77921137d0b476d9b49a5f70dfcc3bcde27d019231c49",
+    "bytes": 20078273
+   },
+   {
+    "model_id": "bc_8fe3",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/bc_8fe3/model.pt",
+    "sha256": "e53bba56f76abe006ce77921137d0b476d9b49a5f70dfcc3bcde27d019231c49",
+    "bytes": 20078273
+   },
+   {
+    "model_id": "bc_ea39",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/bc_ea39/model.pt",
+    "sha256": "e53bba56f76abe006ce77921137d0b476d9b49a5f70dfcc3bcde27d019231c49",
+    "bytes": 20078273
+   }
+  ],
+  "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239": [
+   {
+    "model_id": "bc_9180",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/bc_9180/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "bc_9bc9",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/bc_9bc9/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "c_abra",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/c_abra/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "c_grookey",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/c_grookey/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "init_0382",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_0382/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "init_0904",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_0904/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "init_0b34",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_0b34/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "init_3f45",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_3f45/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "init_71b2",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_71b2/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "init_77a5",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_77a5/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "init_9180",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_9180/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "init_9bc9",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_9bc9/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "init_a47a",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_a47a/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "init_cb25",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_cb25/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "init_e8ee",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_e8ee/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "init_f91d",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_f91d/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "opp_3eaa",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/opp_3eaa/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "opp_dunsparce_0bf5",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/opp_dunsparce_0bf5/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "p9d6e",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/p9d6e/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "p_0d86",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/p_0d86/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "p_7e39",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/p_7e39/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "p_f5f8",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/p_f5f8/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "port_0904",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/port_0904/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "port_0d86",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/port_0d86/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "port_26c6",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/port_26c6/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "port_7e39",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/port_7e39/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "port_db04",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/port_db04/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "port_e1d7",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/port_e1d7/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "port_e8ee",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/port_e8ee/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "port_on_91808263",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/port_on_91808263/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "port_on_9bc9d655",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/port_on_9bc9d655/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   },
+   {
+    "model_id": "port_on_9d6e",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/port_on_9d6e/model.pt",
+    "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+    "bytes": 20069175
+   }
+  ],
+  "4b5036ae8e96db4b09c8ccad0cf633b824c16bb0b2535a81d1227a49111c25f0": [
+   {
+    "model_id": "c0904R1",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/c0904R1/model.pt",
+    "sha256": "4b5036ae8e96db4b09c8ccad0cf633b824c16bb0b2535a81d1227a49111c25f0",
+    "bytes": 20080976
+   },
+   {
+    "model_id": "cand0904R1",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/cand0904R1/model.pt",
+    "sha256": "4b5036ae8e96db4b09c8ccad0cf633b824c16bb0b2535a81d1227a49111c25f0",
+    "bytes": 20080976
+   }
+  ],
+  "4e26d9867eee1ded28938a56379a83785c2a40b60969f23a4e6be85c01515a30": [
+   {
+    "model_id": "c3EAAR1",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/c3EAAR1/model.pt",
+    "sha256": "4e26d9867eee1ded28938a56379a83785c2a40b60969f23a4e6be85c01515a30",
+    "bytes": 20080976
+   },
+   {
+    "model_id": "cand3EAAR1",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/cand3EAAR1/model.pt",
+    "sha256": "4e26d9867eee1ded28938a56379a83785c2a40b60969f23a4e6be85c01515a30",
+    "bytes": 20080976
+   }
+  ],
+  "7752bdf174e54b0ad62b2ed47f02ed3b6b9459ff1bd9b21f574d65a9204e2f94": [
+   {
+    "model_id": "cA47AR1",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/cA47AR1/model.pt",
+    "sha256": "7752bdf174e54b0ad62b2ed47f02ed3b6b9459ff1bd9b21f574d65a9204e2f94",
+    "bytes": 20080976
+   },
+   {
+    "model_id": "candA47AR1",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candA47AR1/model.pt",
+    "sha256": "7752bdf174e54b0ad62b2ed47f02ed3b6b9459ff1bd9b21f574d65a9204e2f94",
+    "bytes": 20080976
+   }
+  ],
+  "2a280a7674cd63d195a8bf580fd2f34648aca5a3a27b6bf9ae6b81139aec0ca9": [
+   {
+    "model_id": "cand9D6ER3",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/cand9D6ER3/model.pt",
+    "sha256": "2a280a7674cd63d195a8bf580fd2f34648aca5a3a27b6bf9ae6b81139aec0ca9",
+    "bytes": 20080976
+   },
+   {
+    "model_id": "m9d6e",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/m9d6e/model.pt",
+    "sha256": "2a280a7674cd63d195a8bf580fd2f34648aca5a3a27b6bf9ae6b81139aec0ca9",
+    "bytes": 20080976
+   }
+  ],
+  "f0b631d5af939ca4797ce2191a0b0cc47390dbccd9ad9e9987933c1bf8de53ad": [
+   {
+    "model_id": "g6_db04",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/g6_db04/model.pt",
+    "sha256": "f0b631d5af939ca4797ce2191a0b0cc47390dbccd9ad9e9987933c1bf8de53ad",
+    "bytes": 20072759
+   },
+   {
+    "model_id": "g6_db04_on_2617",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/g6_db04_on_2617/model.pt",
+    "sha256": "f0b631d5af939ca4797ce2191a0b0cc47390dbccd9ad9e9987933c1bf8de53ad",
+    "bytes": 20072759
+   }
+  ],
+  "373903f1c540fa2e190740f20e3ca645f0a39fd4c22ca5da3d0b81ca0deb2c8c": [
+   {
+    "model_id": "g8_bc_parent",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/g8_bc_parent/model.pt",
+    "sha256": "373903f1c540fa2e190740f20e3ca645f0a39fd4c22ca5da3d0b81ca0deb2c8c",
+    "bytes": 20072759
+   },
+   {
+    "model_id": "opp_shuppet_human",
+    "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/opp_shuppet_human/model.pt",
+    "sha256": "373903f1c540fa2e190740f20e3ca645f0a39fd4c22ca5da3d0b81ca0deb2c8c",
+    "bytes": 20072759
+   }
+  ]
+ },
+ "models": [
+  {
+   "model_id": "P5-R1-I01",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/P5-R1-I01/model.pt",
+   "sha256": "e7f3b0d1f6fed94286d0d76a47d2ba18355507c2c03c038da3ae898fe8615978",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "P6-T1-I01",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/P6-T1-I01/model.pt",
+   "sha256": "4e731949d3183b3464f65d64788a7c09ad9955375a3b5814eb36cfb635f2c493",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "REP3_R1_D",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/REP3_R1_D/model.pt",
+   "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "_pv_z_ogerpon_toolbox_miwa__07d9eaad",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/_pv_z_ogerpon_toolbox_miwa__07d9eaad/model.pt",
+   "sha256": "3837ca47e4888acc7a48739147af8bca2179580864f0e46b847ccf4fa5f54b32",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "_pv_z_ogerpon_toolbox_miwa__126421da",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/_pv_z_ogerpon_toolbox_miwa__126421da/model.pt",
+   "sha256": "3837ca47e4888acc7a48739147af8bca2179580864f0e46b847ccf4fa5f54b32",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "_pv_z_ogerpon_toolbox_miwa__41e3aa8b",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/_pv_z_ogerpon_toolbox_miwa__41e3aa8b/model.pt",
+   "sha256": "3837ca47e4888acc7a48739147af8bca2179580864f0e46b847ccf4fa5f54b32",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "_pv_z_ogerpon_toolbox_miwa__517a4af5",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/_pv_z_ogerpon_toolbox_miwa__517a4af5/model.pt",
+   "sha256": "3837ca47e4888acc7a48739147af8bca2179580864f0e46b847ccf4fa5f54b32",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "_pv_z_ogerpon_toolbox_miwa__92416507",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/_pv_z_ogerpon_toolbox_miwa__92416507/model.pt",
+   "sha256": "3837ca47e4888acc7a48739147af8bca2179580864f0e46b847ccf4fa5f54b32",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "_pv_z_ogerpon_toolbox_miwa__e1d754a7",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/_pv_z_ogerpon_toolbox_miwa__e1d754a7/model.pt",
+   "sha256": "3837ca47e4888acc7a48739147af8bca2179580864f0e46b847ccf4fa5f54b32",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "_pv_z_ogerpon_toolbox_miwa__e5c52a48",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/_pv_z_ogerpon_toolbox_miwa__e5c52a48/model.pt",
+   "sha256": "3837ca47e4888acc7a48739147af8bca2179580864f0e46b847ccf4fa5f54b32",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "_pv_z_ogerpon_toolbox_miwa__eefc5702",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/_pv_z_ogerpon_toolbox_miwa__eefc5702/model.pt",
+   "sha256": "3837ca47e4888acc7a48739147af8bca2179580864f0e46b847ccf4fa5f54b32",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "_pv_z_ogerpon_toolbox_miwa__f0f33b04",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/_pv_z_ogerpon_toolbox_miwa__f0f33b04/model.pt",
+   "sha256": "3837ca47e4888acc7a48739147af8bca2179580864f0e46b847ccf4fa5f54b32",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "_pv_z_ogerpon_toolbox_miwa__f8ef6ba8",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/_pv_z_ogerpon_toolbox_miwa__f8ef6ba8/model.pt",
+   "sha256": "3837ca47e4888acc7a48739147af8bca2179580864f0e46b847ccf4fa5f54b32",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "a26c6m",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/a26c6m/model.pt",
+   "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "a3eaa_lr2",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/a3eaa_lr2/model.pt",
+   "sha256": "cb83cac77be2af823c17740bd1dba348b9a581328b72a8feb2ce3e4fef2d50d9",
+   "bytes": 20081774
+  },
+  {
+   "model_id": "ab9d6e_r1A",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/ab9d6e_r1A/model.pt",
+   "sha256": "3e3bba273324572f4618e7ee476d3d4bf0fa5cd2d960dc928fce761b9ed9d284",
+   "bytes": 20072493
+  },
+  {
+   "model_id": "ab9d6e_r1A_blend",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/ab9d6e_r1A_blend/model.pt",
+   "sha256": "51a293a239b624e539b9f8f8e32395288eb2cc1009e7a67ec000333981454f9d",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "ab9d6e_r1B",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/ab9d6e_r1B/model.pt",
+   "sha256": "18ca3414a7be00ecbd2b4df419ed40d78f661427b0b94914252c856df7b8887c",
+   "bytes": 20072493
+  },
+  {
+   "model_id": "ab9d6e_r2A",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/ab9d6e_r2A/model.pt",
+   "sha256": "db331a79023a9158ebb94c89eb32284b438c160bee73793a7da9250edf392060",
+   "bytes": 20072493
+  },
+  {
+   "model_id": "b9d6e",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/b9d6e/model.pt",
+   "sha256": "9539e735b15f9a3637a2785e4224fd3361c64ca1a051025f6a1dd4081085bba4",
+   "bytes": 20077259
+  },
+  {
+   "model_id": "bank_cand0bf5S",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/bank_cand0bf5S/model.pt",
+   "sha256": "d49abc2d57f5b6d0583f1e5c4378203f3f574eed406e7159eb3473cedf786db4",
+   "bytes": 20081508
+  },
+  {
+   "model_id": "bank_port_init",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/bank_port_init/model.pt",
+   "sha256": "ce75b8c3185d891db888d92e6316cb93c229ce4f61b74a290c1b780c23c2ec1a",
+   "bytes": 20081508
+  },
+  {
+   "model_id": "bc26c6_loopweighted",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/bc26c6_loopweighted/model.pt",
+   "sha256": "9fe34e4c76b85bf19dabdc42abcaf492e1a442ec4d0705b77d6d7477ebe3d77a",
+   "bytes": 20080381
+  },
+  {
+   "model_id": "bcHist",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/bcHist/model.pt",
+   "sha256": "306d00a1c2ce34fc30d1b3c88ad3cc358571eaf1c53c654eb3e634861958781d",
+   "bytes": 20078273
+  },
+  {
+   "model_id": "bcTTA",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/bcTTA/model.pt",
+   "sha256": "827cba9c6d502520e74181a88eb0fb4d7562f62f1cfa141b5a8b13677ef2d704",
+   "bytes": 20072572
+  },
+  {
+   "model_id": "bc_049c",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/bc_049c/model.pt",
+   "sha256": "e53bba56f76abe006ce77921137d0b476d9b49a5f70dfcc3bcde27d019231c49",
+   "bytes": 20078273
+  },
+  {
+   "model_id": "bc_07be",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/bc_07be/model.pt",
+   "sha256": "e53bba56f76abe006ce77921137d0b476d9b49a5f70dfcc3bcde27d019231c49",
+   "bytes": 20078273
+  },
+  {
+   "model_id": "bc_1917",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/bc_1917/model.pt",
+   "sha256": "e53bba56f76abe006ce77921137d0b476d9b49a5f70dfcc3bcde27d019231c49",
+   "bytes": 20078273
+  },
+  {
+   "model_id": "bc_26c6",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/bc_26c6/model.pt",
+   "sha256": "ef93d6a5067417ffb986a16eabb65d23f18d79e4dbdeecddd5c53fd36c76915c",
+   "bytes": 20078273
+  },
+  {
+   "model_id": "bc_3eaa",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/bc_3eaa/model.pt",
+   "sha256": "e53bba56f76abe006ce77921137d0b476d9b49a5f70dfcc3bcde27d019231c49",
+   "bytes": 20078273
+  },
+  {
+   "model_id": "bc_5b8f",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/bc_5b8f/model.pt",
+   "sha256": "e53bba56f76abe006ce77921137d0b476d9b49a5f70dfcc3bcde27d019231c49",
+   "bytes": 20078273
+  },
+  {
+   "model_id": "bc_8fe3",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/bc_8fe3/model.pt",
+   "sha256": "e53bba56f76abe006ce77921137d0b476d9b49a5f70dfcc3bcde27d019231c49",
+   "bytes": 20078273
+  },
+  {
+   "model_id": "bc_9180",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/bc_9180/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "bc_9bc9",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/bc_9bc9/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "bc_ea39",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/bc_ea39/model.pt",
+   "sha256": "e53bba56f76abe006ce77921137d0b476d9b49a5f70dfcc3bcde27d019231c49",
+   "bytes": 20078273
+  },
+  {
+   "model_id": "c0904R1",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/c0904R1/model.pt",
+   "sha256": "4b5036ae8e96db4b09c8ccad0cf633b824c16bb0b2535a81d1227a49111c25f0",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "c3EAAR1",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/c3EAAR1/model.pt",
+   "sha256": "4e26d9867eee1ded28938a56379a83785c2a40b60969f23a4e6be85c01515a30",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "cA47AR1",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/cA47AR1/model.pt",
+   "sha256": "7752bdf174e54b0ad62b2ed47f02ed3b6b9459ff1bd9b21f574d65a9204e2f94",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "cE1D7R4",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/cE1D7R4/model.pt",
+   "sha256": "3837ca47e4888acc7a48739147af8bca2179580864f0e46b847ccf4fa5f54b32",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "c_abra",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/c_abra/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "c_grookey",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/c_grookey/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "cand049CR1",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/cand049CR1/model.pt",
+   "sha256": "ffbc21d129ac309bb9b68dc797ab9398aa27adf0846a431b2063b334fc3d945f",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "cand0904R1",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/cand0904R1/model.pt",
+   "sha256": "4b5036ae8e96db4b09c8ccad0cf633b824c16bb0b2535a81d1227a49111c25f0",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "cand0B34R1",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/cand0B34R1/model.pt",
+   "sha256": "c0732ad3b411a7194016fd453338d212c8f4c474759c410b67c42b5b0e4d3a8f",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "cand0bf5S",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/cand0bf5S/model.pt",
+   "sha256": "d0658d65a3fa5a5dfa2952663e28c491fe0646e869ed9e5a1bab4be68bbf7e4c",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "cand26c6M",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/cand26c6M/model.pt",
+   "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "cand26c6S",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/cand26c6S/model.pt",
+   "sha256": "043d202fdd3e1b4036edcbcddb64123b3588b068625ece81fc89f91d33c67566",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "cand3EAAR1",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/cand3EAAR1/model.pt",
+   "sha256": "4e26d9867eee1ded28938a56379a83785c2a40b60969f23a4e6be85c01515a30",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "cand5B8FR1",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/cand5B8FR1/model.pt",
+   "sha256": "f50950e9bf1a1141fda8865e63e4c3c55a0d88450a826e468f0af21bf2fee3d4",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "cand7e39S",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/cand7e39S/model.pt",
+   "sha256": "a461c5bc867c83ec38fa81292f98f15dcb8dc782133aaed05e062268535e39d0",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "cand8FE3R1",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/cand8FE3R1/model.pt",
+   "sha256": "4daba7b741df661b253a32c0c12abab393b64a45c8ca8b2c632103008fbba70a",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "cand9180R1",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/cand9180R1/model.pt",
+   "sha256": "4664119dea89913274860d0a02498e99a8925ffdc4234af6c528949f2004511f",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "cand9D6ED1",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/cand9D6ED1/model.pt",
+   "sha256": "ec741e944bcdda217acd3a6411bc72cb03942e5b3de823799d1eabe3a4391c45",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "cand9D6ED1B",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/cand9D6ED1B/model.pt",
+   "sha256": "7c5cca26b750c5f12df18fae40e919c85a2d1cc82e9952529821eeb782b4e309",
+   "bytes": 20081109
+  },
+  {
+   "model_id": "cand9D6ER3",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/cand9D6ER3/model.pt",
+   "sha256": "2a280a7674cd63d195a8bf580fd2f34648aca5a3a27b6bf9ae6b81139aec0ca9",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "cand9D6ER4",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/cand9D6ER4/model.pt",
+   "sha256": "925932956361bb6e878094df1146ff269a481013cdc586e30c2f558779f917b0",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "cand9D6E_SWA3",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/cand9D6E_SWA3/model.pt",
+   "sha256": "a8fc60264a35758be10feee3632af0a8b26b3e09ffa14af43c93d7fe3087a3a2",
+   "bytes": 20081375
+  },
+  {
+   "model_id": "cand9D6E_SWA4",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/cand9D6E_SWA4/model.pt",
+   "sha256": "33379e0fe4299167996455f3b259a15db0687695c2af0074b150b66b30872968",
+   "bytes": 20081375
+  },
+  {
+   "model_id": "candA47AR1",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candA47AR1/model.pt",
+   "sha256": "7752bdf174e54b0ad62b2ed47f02ed3b6b9459ff1bd9b21f574d65a9204e2f94",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "candCB25R1",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candCB25R1/model.pt",
+   "sha256": "84cbd7d2ed2a84c035aa454c36339056460f59091147637a077f84a46249fe28",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "candE1D7AR1",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candE1D7AR1/model.pt",
+   "sha256": "13549bc7a30a1c2090a88808ebf1515cd10cfd1780adca6b2616154408255dbc",
+   "bytes": 20081109
+  },
+  {
+   "model_id": "candE1D7BC1",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candE1D7BC1/model.pt",
+   "sha256": "c13ddf0259732fb6f0a50e5faa5df9c49055a3da44e14e9f618c0f96b5597cb5",
+   "bytes": 20080115
+  },
+  {
+   "model_id": "candE1D7BC2",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candE1D7BC2/model.pt",
+   "sha256": "00d5b2454ceb7d0f86cbbf1a4df034565c74f68ba5e57bb08fe5b17fde9d605a",
+   "bytes": 20080115
+  },
+  {
+   "model_id": "candE1D7BR1",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candE1D7BR1/model.pt",
+   "sha256": "73bb66d72ca958632ee3963f572971e6574a4d7f2b4ad6e18845516f0048d2e1",
+   "bytes": 20081109
+  },
+  {
+   "model_id": "candE1D7CR1",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candE1D7CR1/model.pt",
+   "sha256": "cb5634885a73e60e1709b5b11a1fcf1eba804e32eb5159f9ba5d2d29f4cd2802",
+   "bytes": 20081109
+  },
+  {
+   "model_id": "candE1D7DR1",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candE1D7DR1/model.pt",
+   "sha256": "14f9d7181dcb06241f5b81b79f8e5d63596f735e38add9e48b32a8dcea6b3f1d",
+   "bytes": 20081109
+  },
+  {
+   "model_id": "candE1D7R3",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candE1D7R3/model.pt",
+   "sha256": "30982082c490501dd6b508cef78b68b4c65fda8c1493ec008395ff8bad7b9929",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "candE1D7R4",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candE1D7R4/model.pt",
+   "sha256": "3837ca47e4888acc7a48739147af8bca2179580864f0e46b847ccf4fa5f54b32",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "candE1D7R5",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candE1D7R5/model.pt",
+   "sha256": "f6963528471a202880c5851fe6b119308399c607eb092f36b39e47b56b8ca7c9",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "candE1D7R5C",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candE1D7R5C/model.pt",
+   "sha256": "b63d645ed1157168eb11d317151a0168c89566a7b5a640a8944e8633a3667caa",
+   "bytes": 20081109
+  },
+  {
+   "model_id": "candE1D7S0",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candE1D7S0/model.pt",
+   "sha256": "aa167c5db3d9d2c87761553496669ab13de05e92410c2792953ac7b23d2de723",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "candE1D7S1",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candE1D7S1/model.pt",
+   "sha256": "f066555431c374de903b71cd5beeb4f51265e3c4f6b1527943a49b803272b828",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "candE1D7S2",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candE1D7S2/model.pt",
+   "sha256": "b2adc9c72796608cbdb59536023c3f6eb52c507a4028f3ef2c17c15341af5b37",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "candE1D7S3",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candE1D7S3/model.pt",
+   "sha256": "857ff81e3467c0fb0dd0b7c54148120a0006ea8df7ed4adcb1deb78cc487dcde",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "candE1D7S3B",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candE1D7S3B/model.pt",
+   "sha256": "399022729a92ed585044eae920fe08c49a90cdebd0ff347556489a1a3ae0359a",
+   "bytes": 20081109
+  },
+  {
+   "model_id": "candE1D7S3C",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candE1D7S3C/model.pt",
+   "sha256": "1c4bbc6f89446ee90be1c4e815472ccef1eeeeb1e10e642d1243788080a80a46",
+   "bytes": 20081109
+  },
+  {
+   "model_id": "candE1D7S4",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candE1D7S4/model.pt",
+   "sha256": "80acdb63321304e865116497d3b117c91af5ba4ffeab8a413526e7057291b50c",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "candE1D7T",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candE1D7T/model.pt",
+   "sha256": "94facf805eb46b33d2974fe0e0f1b79846e8eaf10589d04ed22314bd754015e4",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "candE1D7_SWA3",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candE1D7_SWA3/model.pt",
+   "sha256": "762721211b3b416f84c600ed807a1b94188ab529a146e0cc64d650855862c77e",
+   "bytes": 20081375
+  },
+  {
+   "model_id": "candE1D7_SWA4",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candE1D7_SWA4/model.pt",
+   "sha256": "4c3bb40c22782eaf809242f5e8faf41fd2ba2abf5ad598be3bcc282f18d0f948",
+   "bytes": 20081375
+  },
+  {
+   "model_id": "candf5f8D",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candf5f8D/model.pt",
+   "sha256": "f8559909833a5dc19c086c72cd0c6a99728da51eeba577617e73ba566935e21e",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "candf5f8E",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candf5f8E/model.pt",
+   "sha256": "5cbdea4f8455056c5d500deeeabd264e7d16f4e4dcb80471164d69d77d54768d",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "candf5f8F",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candf5f8F/model.pt",
+   "sha256": "3474781d67e73004c0eb7d87baac504678385acc1348cc3b1f641fdd25c9514e",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "candf5f8G",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candf5f8G/model.pt",
+   "sha256": "36f2b6496a528e57bdc1af440e7f9e90b5644d2089a19fabe5a5294fa66b5d2e",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "candf5f8S",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/candf5f8S/model.pt",
+   "sha256": "15a8e161ba66d89aa007d5fe3763201033a5657c5ecf87df86efd05c4bba7a2a",
+   "bytes": 20081109
+  },
+  {
+   "model_id": "f5f8_s1048k",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/f5f8_s1048k/model.pt",
+   "sha256": "d287a44ffacaac6810d3de7c6f52cc806311f0b99e0bc620f312c6328b895a48",
+   "bytes": 20082439
+  },
+  {
+   "model_id": "f5f8_s524k",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/f5f8_s524k/model.pt",
+   "sha256": "dc47caf4da9c67853291710c5c679d5a2cf83625478696f5d49e551822d7f72f",
+   "bytes": 20082439
+  },
+  {
+   "model_id": "g6_db04",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/g6_db04/model.pt",
+   "sha256": "f0b631d5af939ca4797ce2191a0b0cc47390dbccd9ad9e9987933c1bf8de53ad",
+   "bytes": 20072759
+  },
+  {
+   "model_id": "g6_db04_on_2617",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/g6_db04_on_2617/model.pt",
+   "sha256": "f0b631d5af939ca4797ce2191a0b0cc47390dbccd9ad9e9987933c1bf8de53ad",
+   "bytes": 20072759
+  },
+  {
+   "model_id": "g8_bc_parent",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/g8_bc_parent/model.pt",
+   "sha256": "373903f1c540fa2e190740f20e3ca645f0a39fd4c22ca5da3d0b81ca0deb2c8c",
+   "bytes": 20072759
+  },
+  {
+   "model_id": "g8_shuppet",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/g8_shuppet/model.pt",
+   "sha256": "f91e20f45c4e1dfa6d1ed782ceb1b7ee6f7d1e480dfb63e058b335376ca4773e",
+   "bytes": 20072759
+  },
+  {
+   "model_id": "init_0382",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_0382/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "init_0904",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_0904/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "init_0b34",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_0b34/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "init_0d5f",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_0d5f/model.pt",
+   "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "init_3f45",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_3f45/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "init_4670",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_4670/model.pt",
+   "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "init_6f99",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_6f99/model.pt",
+   "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "init_71b2",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_71b2/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "init_77a5",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_77a5/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "init_7e79",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_7e79/model.pt",
+   "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "init_9180",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_9180/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "init_9bc9",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_9bc9/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "init_a47a",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_a47a/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "init_b702",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_b702/model.pt",
+   "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "init_cb25",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_cb25/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "init_ce0d",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_ce0d/model.pt",
+   "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "init_dd63",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_dd63/model.pt",
+   "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "init_e8ee",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_e8ee/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "init_f91d",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/init_f91d/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "lrsweep_a2_lr3e-5_anneal",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/lrsweep_a2_lr3e-5_anneal/model.pt",
+   "sha256": "e0ff3886ba592fe6c3d2059574f803dd772ba6a01796ed0207fd14a7a3d8ba40",
+   "bytes": 20082902
+  },
+  {
+   "model_id": "lrsweep_a2_lr3e-5_anneal_SWA",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/lrsweep_a2_lr3e-5_anneal_SWA/model.pt",
+   "sha256": "fdf9f58d810f4a5e90bf10ee0e7420bb6c620c2881f06aa8f51e24f5d9d3bb03",
+   "bytes": 20083434
+  },
+  {
+   "model_id": "lrsweep_a3_lr1e-5_anneal",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/lrsweep_a3_lr1e-5_anneal/model.pt",
+   "sha256": "ca54e706a511b3d8c7c470dc8f9d2fb86be0a2aaf2c241c2935c7c0e66a232c7",
+   "bytes": 20082902
+  },
+  {
+   "model_id": "lrsweep_a3_lr1e-5_anneal_SWA",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/lrsweep_a3_lr1e-5_anneal_SWA/model.pt",
+   "sha256": "5d0e7f8cc85ca583631ed18b2f5d1ba3e4a001a4eaf14b3cdf7513a1c0a7890f",
+   "bytes": 20083434
+  },
+  {
+   "model_id": "lrsweep_a4_lr1e-5_anneal_accum4",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/lrsweep_a4_lr1e-5_anneal_accum4/model.pt",
+   "sha256": "cb19e1ca096bade4df5ae014c1ae94576b7bce7bfba54f367b1ca0a231097afc",
+   "bytes": 20084025
+  },
+  {
+   "model_id": "lrsweep_a4_lr1e-5_anneal_accum4_SWA",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/lrsweep_a4_lr1e-5_anneal_accum4_SWA/model.pt",
+   "sha256": "b19196da7fedadb0f58aec910a0971592e5d50ec355daaca8b1eb02aaa8131e6",
+   "bytes": 20084557
+  },
+  {
+   "model_id": "m9d6e",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/m9d6e/model.pt",
+   "sha256": "2a280a7674cd63d195a8bf580fd2f34648aca5a3a27b6bf9ae6b81139aec0ca9",
+   "bytes": 20080976
+  },
+  {
+   "model_id": "opp_3eaa",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/opp_3eaa/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "opp_dunsparce_0bf5",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/opp_dunsparce_0bf5/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "opp_shuppet_human",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/opp_shuppet_human/model.pt",
+   "sha256": "373903f1c540fa2e190740f20e3ca645f0a39fd4c22ca5da3d0b81ca0deb2c8c",
+   "bytes": 20072759
+  },
+  {
+   "model_id": "p1_c1",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/p1_c1/model.pt",
+   "sha256": "98b47117f049bcbb093ac8125cf9634b462e747805bbc89a4e91e8406419d12d",
+   "bytes": 20072759
+  },
+  {
+   "model_id": "p1_c1_SWA",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/p1_c1_SWA/model.pt",
+   "sha256": "5b0c97cfc79c131d8cad1ed3856e4a78433bdffbd81c5ecb35f0ddffd731b2ba",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "p1_c2",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/p1_c2/model.pt",
+   "sha256": "a6cd51723447a952c3d97398e4b25a04119b919c55c487ec7f622f39f69e6fbf",
+   "bytes": 20072759
+  },
+  {
+   "model_id": "p1_c2_SWA",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/p1_c2_SWA/model.pt",
+   "sha256": "4b3b66a2b67eb8e01ca018b5ca4953ab9878faa92bc7282a49c7933e82120a2b",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "p1lr_const_c4",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/p1lr_const_c4/model.pt",
+   "sha256": "8e1a9cb82207385a5f9fa0018d3f4c3988a71924c30354aed62314cc1262bea7",
+   "bytes": 20081375
+  },
+  {
+   "model_id": "p2_c1",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/p2_c1/model.pt",
+   "sha256": "70972d42ce1e1cbea0e9630a66baf0dd6d5d25011f9c94edf84f19fb031041f7",
+   "bytes": 20072759
+  },
+  {
+   "model_id": "p2_c1_SWA",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/p2_c1_SWA/model.pt",
+   "sha256": "3a38b7adf6a252647f7174476ee5bf9886f0e03d9adf5c044f67c3c0390713b5",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "p2_c2",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/p2_c2/model.pt",
+   "sha256": "b568a1541937a67c2ff3dac2e1645635156cd642d516cacd89df81c5e0f2a5aa",
+   "bytes": 20072759
+  },
+  {
+   "model_id": "p2_c2_SWA",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/p2_c2_SWA/model.pt",
+   "sha256": "3394315ec548b7b4a732ebee535aae403d10212c2ccd4588161921dc5c16ae5f",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "p4_c1",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/p4_c1/model.pt",
+   "sha256": "ab3dff8b26a2c7bc60c22cd7f66a6fa1d747f33f2fdf2889ea8ccd2736077927",
+   "bytes": 20072759
+  },
+  {
+   "model_id": "p4_c1_SWA",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/p4_c1_SWA/model.pt",
+   "sha256": "bcfce53b35bc423a4e4fc108163af79865026fa266a7084e3d8fbda49bf0df1b",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "p4_c2",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/p4_c2/model.pt",
+   "sha256": "36d116e08f47a8264450be72b59c3e034a137ee538ef85bc9add9b12a14b08b6",
+   "bytes": 20072759
+  },
+  {
+   "model_id": "p4_c2_SWA",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/p4_c2_SWA/model.pt",
+   "sha256": "680f0e410e4b8d1685359276dad3fafed19d28b9db7a65757ddc5a555dcc0ef5",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "p4_c3",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/p4_c3/model.pt",
+   "sha256": "25485ef8039e5d0f07f182f49321a22bd1288eeae8e36ef1b2f8e3d5303e4311",
+   "bytes": 20072759
+  },
+  {
+   "model_id": "p4_c3_SWA",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/p4_c3_SWA/model.pt",
+   "sha256": "7bf41e24911eee9b0acb31be599cade1c09fafd8df2880141d0bfbf9ba97a119",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "p4_c4",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/p4_c4/model.pt",
+   "sha256": "f4b99e4c191053a816686035154f6746ed47396dbac41188fa9c5bea46e2efc4",
+   "bytes": 20072759
+  },
+  {
+   "model_id": "p4_c4_SWA",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/p4_c4_SWA/model.pt",
+   "sha256": "0700bcb581312fe6019d50b9d6459fe92f6280244f5835bc390c4a1dff1caa73",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "p9d6e",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/p9d6e/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "pLabel",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/pLabel/model.pt",
+   "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "pMulti",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/pMulti/model.pt",
+   "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "pSearch",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/pSearch/model.pt",
+   "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "p_0d86",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/p_0d86/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "p_7e39",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/p_7e39/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "p_f5f8",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/p_f5f8/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "ph3_2617_v1",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/ph3_2617_v1/model.pt",
+   "sha256": "b4f8d7b14363b5094697a4e2aca65c1f03e0a93fb50a6f78b5225daa0526ebc8",
+   "bytes": 20081109
+  },
+  {
+   "model_id": "ph3_2617_v2",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/ph3_2617_v2/model.pt",
+   "sha256": "1fca7683909d620006871f5a13ef14ed0f06453be6217a6850045043c5889cfb",
+   "bytes": 20081109
+  },
+  {
+   "model_id": "ph3_9d6e_v2",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/ph3_9d6e_v2/model.pt",
+   "sha256": "8a62e282c84675b5b6b0df7aa2fc022231053e86c2037ec3e22c9c8ef2b58b82",
+   "bytes": 20081109
+  },
+  {
+   "model_id": "port_0904",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/port_0904/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "port_0d86",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/port_0d86/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "port_26c6",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/port_26c6/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "port_7e39",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/port_7e39/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "port_db04",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/port_db04/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "port_e1d7",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/port_e1d7/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "port_e8ee",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/port_e8ee/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "port_on_91808263",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/port_on_91808263/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "port_on_9bc9d655",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/port_on_9bc9d655/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "port_on_9d6e",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/port_on_9d6e/model.pt",
+   "sha256": "7c88c57d42115e1c6ef06a6fc7d0364beaea9dc1047401f7b9343db233efe239",
+   "bytes": 20069175
+  },
+  {
+   "model_id": "probeSearchOfficial",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/probeSearchOfficial/model.pt",
+   "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "r1A_26c6",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/r1A_26c6/model.pt",
+   "sha256": "5e6c04f619dd4cc1cc6a487837dcd1a5f5a6ecc914b4be237545f427a2892bb4",
+   "bytes": 20072493
+  },
+  {
+   "model_id": "ruleSlowkingTop",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/ruleSlowkingTop/model.pt",
+   "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "s0bf5_3eaa_lr2e4",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/s0bf5_3eaa_lr2e4/model.pt",
+   "sha256": "cb83cac77be2af823c17740bd1dba348b9a581328b72a8feb2ce3e4fef2d50d9",
+   "bytes": 20081774
+  },
+  {
+   "model_id": "spec_0bf5_0904",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/spec_0bf5_0904/model.pt",
+   "sha256": "1504045322ec07d3741aaa0e8cf4943ef8d3448f454d770c2d6b72a63caccc80",
+   "bytes": 20081508
+  },
+  {
+   "model_id": "spec_26c6_7e39",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/spec_26c6_7e39/model.pt",
+   "sha256": "f605d0858be4ce9b8da4d7bd72eac1e411c86eaec2c1d7cc038b6efdfb4daa72",
+   "bytes": 20081508
+  },
+  {
+   "model_id": "teacherSlowkingLoop",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/teacherSlowkingLoop/model.pt",
+   "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "weak_eps005_seed20261208",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/build/agents/weak_eps005_seed20261208/model.pt",
+   "sha256": "9921a9040b2352674501a07f8294d6189906a7b10b79d71dbfbcbd85c4d8a12b",
+   "bytes": 20080843
+  },
+  {
+   "model_id": "out/ir10c2_treatment_best.pt",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/external/ir04/unown_gradiant/ir05/ir10c2/out/ir10c2_treatment_best.pt",
+   "sha256": "7e6ac2d87c325d40da0340af849beacdba53f0fb88a918d69cb1bd66254864d5",
+   "bytes": 20144723
+  },
+  {
+   "model_id": "txn1/seed20261213-0009_after.pt",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/data/eval_r1_4/formal1/multiseed1_local/seed20261213/txn1/seed20261213-0009_after.pt",
+   "sha256": "b705a1abe82609daed634d184fa1358d032a24bd8f318295ac185418fe581efa",
+   "bytes": 56612185
+  },
+  {
+   "model_id": "txn1/seed20261214-0010_after.pt",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/data/eval_r1_4/formal1/multiseed1_local/seed20261214/txn1/seed20261214-0010_after.pt",
+   "sha256": "b71c1657cd63595592abce39750892ce2bd8f6eb2341212f5b024b46502b70e1",
+   "bytes": 56612185
+  },
+  {
+   "model_id": "txn1/seed20261215-0008_after.pt",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/data/eval_r1_4/formal1/multiseed1_local/seed20261215/txn1/seed20261215-0008_after.pt",
+   "sha256": "4f25cd1106150550ecbd419104a0b5206bfdc57114da68cf9ceabc8b85566dd1",
+   "bytes": 56612249
+  }
+ ],
+ "selected": [
+  {
+   "model_id": "out/ir10c2_treatment_best.pt",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/external/ir04/unown_gradiant/ir05/ir10c2/out/ir10c2_treatment_best.pt",
+   "sha256": "7e6ac2d87c325d40da0340af849beacdba53f0fb88a918d69cb1bd66254864d5",
+   "bytes": 20144723
+  },
+  {
+   "model_id": "txn1/seed20261213-0009_after.pt",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/data/eval_r1_4/formal1/multiseed1_local/seed20261213/txn1/seed20261213-0009_after.pt",
+   "sha256": "b705a1abe82609daed634d184fa1358d032a24bd8f318295ac185418fe581efa",
+   "bytes": 56612185
+  },
+  {
+   "model_id": "txn1/seed20261214-0010_after.pt",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/data/eval_r1_4/formal1/multiseed1_local/seed20261214/txn1/seed20261214-0010_after.pt",
+   "sha256": "b71c1657cd63595592abce39750892ce2bd8f6eb2341212f5b024b46502b70e1",
+   "bytes": 56612185
+  },
+  {
+   "model_id": "txn1/seed20261215-0008_after.pt",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/data/eval_r1_4/formal1/multiseed1_local/seed20261215/txn1/seed20261215-0008_after.pt",
+   "sha256": "4f25cd1106150550ecbd419104a0b5206bfdc57114da68cf9ceabc8b85566dd1",
+   "bytes": 56612249
+  }
+ ]
+}

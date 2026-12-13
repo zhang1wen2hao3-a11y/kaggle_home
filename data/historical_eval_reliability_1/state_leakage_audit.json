@@ -1,0 +1,57 @@
+{
+ "findings": [
+  {
+   "eval_id": "E04",
+   "path": "dev/nextgen1a_run.py",
+   "pattern": "opps={...} outside play; reused across 128 games",
+   "opponent_reset": "mixed2_collect_worker.Opp.deck_request returns deck only",
+   "learner_reset": "InterventionRunner.deck_request resets",
+   "status": "CONFIRMED_STATE_LEAKAGE"
+  },
+  {
+   "eval_id": "E07",
+   "path": "dev/slowking_mastery/sm2u_run.py + mixed2_collect_worker.py",
+   "pattern": "_W[\"opp\"] reused; Opp.deck_request no tracker reset",
+   "learner_reset": "TopSearchAgent.deck_request",
+   "status": "CONFIRMED_STATE_LEAKAGE"
+  },
+  {
+   "eval_id": "E08",
+   "path": "dev/slowking_mastery/sm2u_r2_run.py",
+   "pattern": "ResetOpp added; no formal results; debug budget 64>32",
+   "status": "CONFIRMED_BUDGET_VIOLATION"
+  },
+  {
+   "eval_id": "E09",
+   "path": "dev/slowking_capability_1/run.py",
+   "pattern": "ResetOpp explicitly resets both",
+   "status": "NO_LEAKAGE_FOUND_IN_VERIFIED_PATH"
+  },
+  {
+   "eval_id": "E05",
+   "path": "dev/nextgen1b_collect.py",
+   "pattern": "Opp created per task; no worker reuse",
+   "status": "NO_LEAKAGE_FOUND_IN_VERIFIED_PATH"
+  },
+  {
+   "eval_id": "E01",
+   "path": "remote_eval_worker.py",
+   "pattern": "R.Opp per game; deck_request select=None resets",
+   "status": "NO_LEAKAGE_FOUND_IN_VERIFIED_PATH"
+  },
+  {
+   "eval_id": "E02",
+   "path": "multiseed harness",
+   "pattern": "no shared mixed2 Opp; per-game runner",
+   "status": "NO_LEAKAGE_FOUND_IN_VERIFIED_PATH"
+  },
+  {
+   "eval_id": "E03",
+   "path": "P6 worker",
+   "pattern": "per-task opponent; no confirmed leak",
+   "status": "UNVERIFIED_HISTORICAL_PATH"
+  }
+ ],
+ "earliest_verified": "SM-KT01-2U-R1 / NEXTGEN-1A source reuse",
+ "note": "no git history for exact versions"
+}

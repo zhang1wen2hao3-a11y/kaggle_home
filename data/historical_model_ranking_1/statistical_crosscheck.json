@@ -1,0 +1,66 @@
+{
+ "E01": {
+  "base_n": 2200,
+  "cand_n": 2200,
+  "base_mean": 0.21727272727272728,
+  "cand_mean": 0.215,
+  "difference": -0.0022727272727272874,
+  "ci_independent_arm": [
+   -0.03704545454545455,
+   0.031590909090909114
+  ],
+  "method": "independent arm bootstrap, 10,000, seed 20261219",
+  "worker_cluster": "NOT_IDENTIFIABLE"
+ },
+ "E02": {
+  "by_seed": {
+   "20261213": {
+    "base_n": 1200,
+    "cand_n": 1200,
+    "difference": 0.008333333333333304,
+    "ci_independent": [
+     -0.044166666666666576,
+     0.06166666666666676
+    ]
+   },
+   "20261214": {
+    "base_n": 1200,
+    "cand_n": 1200,
+    "difference": 0.025833333333333264,
+    "ci_independent": [
+     -0.02749999999999997,
+     0.07750000000000001
+    ]
+   },
+   "20261215": {
+    "base_n": 1200,
+    "cand_n": 1200,
+    "difference": 0.0050000000000000044,
+    "ci_independent": [
+     -0.0475000000000001,
+     0.057499999999999996
+    ]
+   }
+  },
+  "rows": 7200,
+  "overall": {
+   "difference": 0.013055555555555523,
+   "ci_independent": [
+    -0.008888888888888872,
+    0.03444444444444442
+   ],
+   "method": "seed-equal joint arm bootstrap, 10,000, seed 20261219",
+   "worker_cluster": "NOT_IDENTIFIABLE"
+  }
+ },
+ "pair_cluster_previous": {
+  "E01": [
+   -0.026590909090909092,
+   0.0225
+  ],
+  "E02": [
+   -0.006944444444444445,
+   0.03333333333333333
+  ]
+ }
+}

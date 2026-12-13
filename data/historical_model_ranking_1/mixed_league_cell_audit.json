@@ -1,0 +1,2390 @@
+{
+ "model_select": {
+  "games": 1500,
+  "invalid": 0,
+  "first_player": {
+   "0": 1500
+  },
+  "seat": {
+   "0": 750,
+   "1": 750
+  },
+  "cells": 15,
+  "scores": {
+   "cand0904R1|cand0904R1": {
+    "n": 100,
+    "score": 0.45
+   },
+   "cand0904R1|cand3EAAR1": {
+    "n": 100,
+    "score": 0.63
+   },
+   "cand0904R1|cand7e39S": {
+    "n": 100,
+    "score": 0.42
+   },
+   "cand0904R1|cand9D6ER4": {
+    "n": 100,
+    "score": 0.65
+   },
+   "cand0904R1|candE1D7R4": {
+    "n": 100,
+    "score": 0.46
+   },
+   "cand26c6M|cand0904R1": {
+    "n": 100,
+    "score": 0.26
+   },
+   "cand26c6M|cand3EAAR1": {
+    "n": 100,
+    "score": 0.22
+   },
+   "cand26c6M|cand7e39S": {
+    "n": 100,
+    "score": 0.24
+   },
+   "cand26c6M|cand9D6ER4": {
+    "n": 100,
+    "score": 0.32
+   },
+   "cand26c6M|candE1D7R4": {
+    "n": 100,
+    "score": 0.27
+   },
+   "cand9D6ER4|cand0904R1": {
+    "n": 100,
+    "score": 0.31
+   },
+   "cand9D6ER4|cand3EAAR1": {
+    "n": 100,
+    "score": 0.42
+   },
+   "cand9D6ER4|cand7e39S": {
+    "n": 100,
+    "score": 0.82
+   },
+   "cand9D6ER4|cand9D6ER4": {
+    "n": 100,
+    "score": 0.38
+   },
+   "cand9D6ER4|candE1D7R4": {
+    "n": 100,
+    "score": 0.77
+   }
+  },
+  "execution": "cal_worker new SearchAgent/Opp per task; R.Runner; new Opp object",
+  "state_isolation": "NO_SHARED_OPP; new per task",
+  "model_identity": "manifest hashes present",
+  "deck_identity": "manifest hashes present",
+  "first_control": "ALL_FIRST_PLAYER_0; seat and first confounded",
+  "ranking": "MODEL_DECK_DESCRIPTIVE_ONLY"
+ },
+ "cells": [
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.5000",
+   "n": 0,
+   "status": "\u5185\u6218",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand049CR1",
+   "win": "0.1467",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand049CR1",
+   "win": "0.2733",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand049CR1",
+   "win": "0.6767",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand049CR1",
+   "win": "0.8467",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand049CR1",
+   "win": "0.1600",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand049CR1",
+   "win": "0.8867",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand049CR1",
+   "win": "0.1467",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand049CR1",
+   "win": "0.3667",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand049CR1",
+   "win": "0.3800",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand049CR1",
+   "win": "0.2133",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand0904R1",
+   "win": "0.5467",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "p1_c1_SWA",
+   "win": "0.6800",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand0904R1",
+   "win": "0.7067",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "p1_c1_SWA",
+   "win": "0.7767",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "p1_c1_SWA",
+   "win": "0.6200",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "p1_c1_SWA",
+   "win": "0.4467",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand0904R1",
+   "win": "0.5467",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand0904R1",
+   "win": "0.4800",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand0904R1",
+   "win": "0.8400",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "p1_c1_SWA",
+   "win": "0.8733",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.6000",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.5000",
+   "n": 0,
+   "status": "\u5185\u6218",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.1067",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand0B34R1",
+   "win": "0.8733",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.9100",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.5933",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand0B34R1",
+   "win": "0.4733",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.1333",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.6600",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.3933",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.3533",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "g8_bc_parent",
+   "win": "0.4543",
+   "n": 1050,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "g8_bc_parent",
+   "win": "0.9390",
+   "n": 1050,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.5000",
+   "n": 0,
+   "status": "\u5185\u6218",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "g8_bc_parent",
+   "win": "0.3248",
+   "n": 1050,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "g8_bc_parent",
+   "win": "0.6148",
+   "n": 1050,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "g8_bc_parent",
+   "win": "0.4467",
+   "n": 1050,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "g8_bc_parent",
+   "win": "0.2495",
+   "n": 1050,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "g8_bc_parent",
+   "win": "0.9476",
+   "n": 1050,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "g8_bc_parent",
+   "win": "0.2033",
+   "n": 600,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "g8_bc_parent",
+   "win": "0.9400",
+   "n": 1050,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "g8_bc_parent",
+   "win": "0.9171",
+   "n": 1050,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "bc_1917",
+   "win": "0.2867",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "bc_1917",
+   "win": "0.1733",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.5000",
+   "n": 0,
+   "status": "\u5185\u6218",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "bc_1917",
+   "win": "0.3333",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "bc_1917",
+   "win": "0.4800",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "bc_1917",
+   "win": "0.3200",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "bc_1917",
+   "win": "0.3000",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "bc_1917",
+   "win": "0.1867",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "bc_1917",
+   "win": "0.3267",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "bc_1917",
+   "win": "0.3400",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "bc_1917",
+   "win": "0.3600",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.3400",
+   "n": 200,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "ph3_2617_v1",
+   "win": "0.6517",
+   "n": 600,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.5350",
+   "n": 200,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "ph3_2617_v1",
+   "win": "0.2817",
+   "n": 600,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "ph3_2617_v1",
+   "win": "0.3350",
+   "n": 600,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "ph3_2617_v2",
+   "win": "0.7845",
+   "n": 450,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "ph3_2617_v2",
+   "win": "0.6333",
+   "n": 600,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "ph3_2617_v2",
+   "win": "0.6167",
+   "n": 600,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "ph3_2617_v2",
+   "win": "0.5417",
+   "n": 600,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "ph3_2617_v2",
+   "win": "0.5333",
+   "n": 600,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "port_26c6",
+   "win": "0.3767",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand26c6M",
+   "win": "0.2706",
+   "n": 900,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand26c6S",
+   "win": "0.5592",
+   "n": 600,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "r1A",
+   "win": "0.7300",
+   "n": 600,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand26c6M",
+   "win": "0.6117",
+   "n": 600,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.1375",
+   "n": 200,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.1150",
+   "n": 200,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand26c6M",
+   "win": "0.3356",
+   "n": 900,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.1350",
+   "n": 200,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand26c6M",
+   "win": "0.0561",
+   "n": 900,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand26c6M",
+   "win": "0.4439",
+   "n": 900,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand3EAAR1",
+   "win": "0.3067",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand3EAAR1",
+   "win": "0.4600",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand3EAAR1",
+   "win": "0.8667",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "p3_c2_SWA",
+   "win": "0.8333",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "p3_c2_SWA",
+   "win": "0.5533",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "p3_c2_SWA",
+   "win": "0.4067",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand3EAAR1",
+   "win": "0.3867",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand3EAAR1",
+   "win": "0.5333",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand3EAAR1",
+   "win": "0.5867",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "bc_3eaa",
+   "win": "0.6133",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand5B8FR1",
+   "win": "0.3467",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand5B8FR1",
+   "win": "0.5933",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand5B8FR1",
+   "win": "0.5900",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand5B8FR1",
+   "win": "0.6367",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand5B8FR1",
+   "win": "0.5200",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.5000",
+   "n": 0,
+   "status": "\u5185\u6218",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand5B8FR1",
+   "win": "0.3667",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand5B8FR1",
+   "win": "0.5067",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand5B8FR1",
+   "win": "0.6133",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand5B8FR1",
+   "win": "0.6533",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand5B8FR1",
+   "win": "0.6800",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.2533",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.1533",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.7467",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.4433",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.0667",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.5000",
+   "n": 0,
+   "status": "\u5185\u6218",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.0133",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.2200",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.0533",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.0133",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.2400",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.6021",
+   "n": 1200,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.1425",
+   "n": 1200,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand7e39S",
+   "win": "0.9150",
+   "n": 400,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand7e39S",
+   "win": "0.2781",
+   "n": 1050,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.9017",
+   "n": 1150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.5675",
+   "n": 1200,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand7e39S",
+   "win": "0.5257",
+   "n": 1050,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand7e39S",
+   "win": "0.1038",
+   "n": 1050,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.6517",
+   "n": 600,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.3912",
+   "n": 1200,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand7e39S",
+   "win": "0.5975",
+   "n": 400,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "p9d6e",
+   "win": "0.4800",
+   "n": 400,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "port_db04",
+   "win": "0.8067",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "ab9d6e_r2A",
+   "win": "0.0850",
+   "n": 200,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand9D6ER4",
+   "win": "0.7333",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "opp_dunsparce_0bf5",
+   "win": "0.7400",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand9D6ED1B",
+   "win": "0.7000",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "b9d6e",
+   "win": "0.9267",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "g6_db04",
+   "win": "0.7750",
+   "n": 600,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "opp_dunsparce_0bf5",
+   "win": "0.9733",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "g6_db04",
+   "win": "0.7567",
+   "n": 600,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "g6_db04",
+   "win": "0.7300",
+   "n": 600,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "candCB25R1",
+   "win": "0.3800",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "candCB25R1",
+   "win": "0.0067",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "candCB25R1",
+   "win": "0.6200",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "candCB25R1",
+   "win": "0.3200",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "candCB25R1",
+   "win": "0.0800",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "candCB25R1",
+   "win": "0.0467",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.0133",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "0.5000",
+   "n": 0,
+   "status": "\u5185\u6218",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "candCB25R1",
+   "win": "0.1867",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "candCB25R1",
+   "win": "0.6533",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "candCB25R1",
+   "win": "0.0467",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "candE1D7R2",
+   "win": "0.6067",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "candE1D7S3",
+   "win": "0.1733",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "candE1D7AR1",
+   "win": "0.9333",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "candE1D7S4",
+   "win": "0.9433",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "candE1D7R3",
+   "win": "0.6067",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "candE1D7S4",
+   "win": "0.5400",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "lrsweep_a2_lr3e-5_anneal",
+   "win": "0.1400",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "candE1D7S0",
+   "win": "0.5933",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "candE1D7S2",
+   "win": "0.2867",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "candE1D7R3",
+   "win": "0.3133",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "candE1D7T",
+   "win": "0.5533",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "candf5f8D",
+   "win": "0.6317",
+   "n": 600,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "candf5f8S",
+   "win": "0.9200",
+   "n": 600,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "candf5f8E",
+   "win": "0.8267",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "candE1D7T",
+   "win": "0.8500",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand0bf5S",
+   "win": "0.5666",
+   "n": 300,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand0bf5S",
+   "win": "0.8400",
+   "n": 300,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "candf5f8F",
+   "win": "0.5867",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "init",
+   "win": "",
+   "n": 0,
+   "status": "\u9ed8\u8ba4",
+   "trust": "INIT_ONLY_OR_MISSING"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "cand0bf5S",
+   "win": "0.9200",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "candf5f8F",
+   "win": "0.8133",
+   "n": 150,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "UNVERIFIED_CELL"
+  },
+  {
+   "own": "",
+   "opp": "",
+   "driver": "candf5f8G",
+   "win": "0.7178",
+   "n": 450,
+   "status": "\u5f3a\u5bf9\u5f3a",
+   "trust": "RECOVERABLE_TABLE_ONLY"
+  }
+ ],
+ "summary": {
+  "rows": 255,
+  "trust_counts": {
+   "INIT_ONLY_OR_MISSING": 131,
+   "UNVERIFIED_CELL": 87,
+   "RECOVERABLE_TABLE_ONLY": 37
+  },
+  "source": "docs/the-pockmon-battle-choice-detail-strong.csv",
+  "raw_per_game_available": false,
+  "note": "255-cell choice table, not a global model strength ranking; table n is the only available evidence unit"
+ }
+}

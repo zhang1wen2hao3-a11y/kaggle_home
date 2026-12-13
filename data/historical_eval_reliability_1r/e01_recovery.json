@@ -1,0 +1,15 @@
+{
+ "pairs": 2200,
+ "base_n": 2200,
+ "candidate_n": 2200,
+ "invalid_or_ignored": 0,
+ "base_mean": 0.21727272727272728,
+ "candidate_mean": 0.215,
+ "difference": -0.0022727272727272874,
+ "ci_pair_cluster": [
+  -0.026590909090909092,
+  0.0225
+ ],
+ "ci_method": "pair-cluster bootstrap, 10,000, seed 20261218",
+ "pairing_validity": "PAIRING_NOT_QUALIFIED; block-cluster recovery only"
+}

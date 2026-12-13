@@ -1,0 +1,23 @@
+{
+ "count": 0,
+ "candidates": [],
+ "reason": "E01/E02 recovered with same conclusions; no existing model has independent positive evidence and complete deployment identity sufficient to warrant reevaluation",
+ "excluded": [
+  {
+   "model": "Detached seed20261213",
+   "why": "recovered +1.31pp CI [-0.69,+3.33], target not met"
+  },
+  {
+   "model": "PPO-FORMAL iter10",
+   "why": "recovered -0.23pp CI crosses zero"
+  },
+  {
+   "model": "P6-T1-I01",
+   "why": "+3pp not met; lifecycle gap"
+  },
+  {
+   "model": "KT01",
+   "why": "R3 unauthorized"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "findings": [
+  {
+   "eval_id": "E01",
+   "design": "paired claims",
+   "evidence": "Engine battle_start random_device; no seed API",
+   "status": "PAIRING_INVALID"
+  },
+  {
+   "eval_id": "E02",
+   "design": "paired claims",
+   "evidence": "same engine; pair ids but no initial-state match",
+   "status": "PAIRING_INVALID"
+  },
+  {
+   "eval_id": "E03",
+   "design": "independent 17-cell",
+   "evidence": "no same-state pair claimed",
+   "status": "INDEPENDENT_OR_UNVERIFIED"
+  },
+  {
+   "eval_id": "E06",
+   "design": "paired",
+   "evidence": "no battle seed",
+   "status": "PAIRING_INVALID"
+  },
+  {
+   "eval_id": "E07",
+   "design": "independent",
+   "evidence": "not paired",
+   "status": "INDEPENDENT_DESIGN"
+  },
+  {
+   "eval_id": "E04",
+   "design": "randomized independent",
+   "evidence": "not paired",
+   "status": "INDEPENDENT_DESIGN"
+  },
+  {
+   "eval_id": "E05",
+   "design": "randomized independent",
+   "evidence": "not paired",
+   "status": "INDEPENDENT_DESIGN"
+  },
+  {
+   "eval_id": "E11",
+   "design": "matched pilot",
+   "evidence": "not enough source",
+   "status": "PAIRING_UNVERIFIED"
+  }
+ ]
+}

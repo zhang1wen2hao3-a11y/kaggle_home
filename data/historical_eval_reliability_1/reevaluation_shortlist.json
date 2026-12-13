@@ -1,0 +1,18 @@
+{
+ "candidates": [
+  {
+   "model_id": "PPO-DETACHED seed20261213-0009",
+   "path": "/home/zhang/code/kaggle/the-pokemon-company/data/eval_r1_4/formal1/multiseed1_local/seed20261213/txn1/seed20261213-0009_after.pt",
+   "sha256": "b705a1abe82609daed634d184fa1358d032a24bd8f318295ac185418fe581efa",
+   "why": "only pre-registered detached seed with +1.31pp deterministic point; pairing invalid",
+   "positive": "+1.31pp point (paired, invalid CI)",
+   "negative": "no independent confirmation; artifact hash differs from report model hash",
+   "adapter": "NormalAgent conversion required",
+   "v1": "within scope if converted to agent dir",
+   "games": "1,600 independent",
+   "cost": "local 1-2h",
+   "stop": "no +1pp independent point or CI lower <0"
+  }
+ ],
+ "count": 1
+}

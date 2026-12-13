@@ -1,0 +1,34 @@
+{
+ "recoveries": [
+  {
+   "eval_id": "E01",
+   "original": "paired -0.227pp",
+   "corrected": "NOT_RECOMPUTED",
+   "status": "RECOVERABLE_AS_INDEPENDENT_PENDING"
+  },
+  {
+   "eval_id": "E02",
+   "original": "paired +1.31pp",
+   "corrected": "NOT_RECOMPUTED",
+   "status": "RECOVERABLE_AS_INDEPENDENT_PENDING"
+  },
+  {
+   "eval_id": "E07",
+   "original": "+0.23pp",
+   "corrected": "INVALID",
+   "status": "NOT_RECOVERABLE"
+  },
+  {
+   "eval_id": "E08",
+   "original": "none",
+   "corrected": "INVALID",
+   "status": "NOT_RECOVERABLE"
+  },
+  {
+   "eval_id": "E04",
+   "original": "qualification",
+   "corrected": "INVALID",
+   "status": "NOT_RECOVERABLE"
+  }
+ ]
+}

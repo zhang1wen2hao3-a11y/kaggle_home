@@ -1,0 +1,35 @@
+{
+ "20261213": {
+  "candidate": "/home/zhang/code/kaggle/the-pokemon-company/data/eval_r1_4/formal1/multiseed1_local/seed20261213/seed0_candidate.pt",
+  "candidate_file_sha256": "22f013ed47ad9c8396933106fdefe4cde37c19c2df69421ed7614547b6169c7d",
+  "candidate_param_hash": "02763d0b4496bb6a483c8d468bfa29c458778c8da7635f04d5e2d1bcc9ab429f",
+  "after": "/home/zhang/code/kaggle/the-pokemon-company/data/eval_r1_4/formal1/multiseed1_local/seed20261213/txn1/seed20261213-0009_after.pt",
+  "after_param_hash": "02763d0b4496bb6a483c8d468bfa29c458778c8da7635f04d5e2d1bcc9ab429f",
+  "parameter_content_identical": true,
+  "keys_equal": true,
+  "candidate_key_count": 127,
+  "after_key_count": 127
+ },
+ "20261214": {
+  "candidate": "/home/zhang/code/kaggle/the-pokemon-company/data/eval_r1_4/formal1/multiseed1_local/seed20261214/iter2_model.pt",
+  "candidate_file_sha256": "7ccbfe8deeb25dab315ad090daad1ef2d898d77aacf1e1a09b0fd21e46c1f34f",
+  "candidate_param_hash": "a13b3f907e58ad9dbac9e0ae5921b222ee1a4321cb86af519b9c1ed1187b53bd",
+  "after": "/home/zhang/code/kaggle/the-pokemon-company/data/eval_r1_4/formal1/multiseed1_local/seed20261214/txn1/seed20261214-0010_after.pt",
+  "after_param_hash": "a13b3f907e58ad9dbac9e0ae5921b222ee1a4321cb86af519b9c1ed1187b53bd",
+  "parameter_content_identical": true,
+  "keys_equal": true,
+  "candidate_key_count": 127,
+  "after_key_count": 127
+ },
+ "20261215": {
+  "candidate": "/home/zhang/code/kaggle/the-pokemon-company/data/eval_r1_4/formal1/multiseed1_local/seed20261215/seed2_candidate.pt",
+  "candidate_file_sha256": "38dd3ec4b815773e7c422db4747d8202b959e9e4b5a2b0e1df3b6c892f261ef0",
+  "candidate_param_hash": "522c45d1c2364b02351067650af119525d995f9e4df4ec08428c53a3dade23fa",
+  "after": "/home/zhang/code/kaggle/the-pokemon-company/data/eval_r1_4/formal1/multiseed1_local/seed20261215/txn1/seed20261215-0008_after.pt",
+  "after_param_hash": "522c45d1c2364b02351067650af119525d995f9e4df4ec08428c53a3dade23fa",
+  "parameter_content_identical": true,
+  "keys_equal": true,
+  "candidate_key_count": 127,
+  "after_key_count": 127
+ }
+}

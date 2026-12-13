@@ -1,0 +1,58 @@
+{
+ "planned": 3200,
+ "result_files": 3200,
+ "unique_game_ids": 3200,
+ "duplicate_ids": 0,
+ "status": {
+  "COMPLETED": 3200
+ },
+ "invalid": 0,
+ "first_mismatch": 0,
+ "seat_mismatch": 0,
+ "reset_bad": 0,
+ "no_actions": 0,
+ "model_control": {
+  "MODEL_CONTROLLED": 3200
+ },
+ "model_counts": {
+  "C": 800,
+  "D": 800,
+  "A": 800,
+  "B": 800
+ },
+ "opponent_counts": {
+  "cand7e39S": 800,
+  "cand3EAAR1": 800,
+  "candE1D7R4": 800,
+  "cand9D6ER4": 800
+ },
+ "cell_counts": {
+  "(0, 0)": 800,
+  "(0, 1)": 800,
+  "(1, 0)": 800,
+  "(1, 1)": 800
+ },
+ "all_cell_50": true,
+ "model_hash_match": true,
+ "opp_hash_match": true,
+ "deck_hash_match": true,
+ "opp_deck_hash_match": true,
+ "steps_min": 17,
+ "steps_max": 323,
+ "steps_mean": 169.6978125,
+ "wall_sum_s": 9743.807,
+ "bad_files": [],
+ "budget": {
+  "reserve": {
+   "canary": 64,
+   "reserve": 1,
+   "formal": 3200
+  },
+  "start": 3265,
+  "end_completed": 3264,
+  "end_error": 1,
+  "global_reserved": 3265,
+  "global_total": 8479
+ },
+ "pass": true
+}
