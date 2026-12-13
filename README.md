@@ -25,6 +25,102 @@ Kaggle 比赛 [The Pokémon Company - PTCG AI Battle Challenge Playground](https
 bash fetch_data.sh
 ```
 
+## PPO-MIXED-2-PILOT 工程验收（2026-12-12）
+
+```text
+four-cell real smoke: PASS (5 games)
+local KL full-distribution: PASS fixture
+segmented rollback: PASS fixture
+train_logs empty rejection + write: PASS
+ledger concurrency: PASS
+DETACHED_CRITIC shared grad: 0
+Pilot real training/eval: NOT STARTED
+```
+
+报告：`docs/PPO_MIXED_2_PILOT_engineering_report.md`
+
+## PPO-MIXED-2-PILOT 阻塞（2026-12-12）
+
+```text
+status STOPPED_BEFORE_PILOT
+new games 0 / 3216
+cause engine seat/first-player four-cell control unavailable
+```
+
+`battle_start` 的 deck0 固定先手；`reverse_player` 只允许第二玩家选择先后手，不能实现 learner seat0 后手或 seat1 先手。  
+未启动训练/评估。报告：`docs/PPO_MIXED_2_PILOT_blocker.md`
+
+## PPO-MIXED-2-PREP（2026-12-12）
+
+```text
+DETACHED_CRITIC fixture: initial logits/value identical
+critic detached shared-trunk grad: 0
+critic value-head grad: nonzero
+multi-batch conflict: 1/4 negative (cos -0.314, +0.353, +0.147, +0.174)
+first-player/seat independent control: NOT IMPLEMENTED
+local KL early stopping: NOT IMPLEMENTED
+```
+
+报告：`docs/PPO_MIXED_2_PREP_report.md`
+
+## PPO-MECHANISM-1（2026-12-12）
+
+```text
+multi-opponent diagnostic: external pool effect -0.6025pp, CI [-4.0059, +2.8012]
+training opponent effect: -3.5333pp
+Actor/Critic shared-trunk gradient cosine: -0.3139
+training/eval policy: stochastic sampling
+deployment policy: temp=0 argmax
+first-player: all 0 under reverse=False
+```
+
+结论：当前固定/多对手 PPO 均未建立稳定正收益；下一阶段优先研究多对手 + critic 梯度隔离 + policy/deployment 一致性。
+报告：`docs/PPO_MECHANISM_1_report.md`
+
+## PPO-NEXT-1-DIAG-V2 结果（2026-12-12）
+
+```text
+candidate        iter7_train.pt (7 accepted rounds)
+pairs            3000
+games            6000
+training external pool effect  -0.6025 pp
+95% CI                         [-4.0059, +2.8012] pp
+training opponent effect       -3.5333 pp
+invalid games                  1 / 6000
+```
+
+结论：没有建立跨对手池正收益；单对手专项也为负。以后默认研究多对手/泛化，不再以单一固定对手为默认训练目标。
+
+- `docs/PPO_NEXT_1_DIAG_V2_final_report.md`
+- `docs/PPO_NEXT_1_guard_diagnosis.md`
+
+## PPO-FORMAL-1 正式结题（2026-12-12）
+
+```text
+accepted PPO iterations   10
+optimizer steps           662 / 700
+candidate                 run3/iter10_model.pt
+candidate score           0.21500
+base score                0.21727
+effect                    -0.227 pp
+95% CI                    [-2.682, +2.205] pp
+POSITIVE_EFFECT           NOT_ESTABLISHED
+TARGET_3PP                NOT_SUPPORTED
+deployment                HOLD
+PPO-3C                    NOT STARTED
+```
+
+详细报告：
+
+- `docs/PPO_FORMAL_1_final_report.md`
+- `docs/PPO_FORMAL_1_exception_reconciliation.md`
+- `docs/PPO_FORMAL_1_mechanism_analysis.md`
+- `docs/PPO_FORMAL_1_research_reset_IV.md`
+- `docs/MODEL_SELECT_1_preparation.md`
+- `docs/MODEL_SELECT_1_calibration_report.md`
+- `docs/PPO_NEXT_1_registration.md`
+- `docs/PPO_NEXT_1_guard_diagnosis.md`
+
 ## 当前状态（TL;DR）
 
 **agent = 神经策略（4.55M 参数 PPO）+ 卡组。规则 greedy 只作为对照与兜底。**
@@ -416,6 +512,8 @@ PYTHONPATH=build/port_plain:. ./tools/py tools/panel_paired.py --a <新> --b <�
 | `GATE_PP` | 1.5 | 晋级所需 pp |
 | `ANCHOR_SLACK_PP` | 1.0 | 棘轮容差 |
 | `BANK_N` | 450 | 候选/体检的 bank 局数 |
+| `BANKS` | `/root/league_g0003/bank_0/1.bin` | 冻结对手的 `.bin` 列表；**必须与 `BANKDECKS` 一一对应** |
+| `BANKDECKS` | 空 | 每个 bank 的卡组（`decks/pool_field` 短名）；留空 = 全部用学习者的 `DECK`（同牌 league）。多 archetype bank 必须显式给 |
 | `BANK_LO` / `BANK_HI` | 0.1 / 0.8 | 对手强度合格带 |
 | `PANEL_SEEDS` | 950000,950001,950002 | 面板复核种子 |
 | `LR` / `KL_COEF` / `LEAGUE_PCT` | 1e-4 / 0.005 / 0.08 | 训练配方 |
@@ -427,9 +525,16 @@ PYTHONPATH=build/port_plain:. ./tools/py tools/panel_paired.py --a <新> --b <�
 
 ```bash
 ./tools/py tools/evo_loop.py --dry-run            # 只打印逻辑，不占机器
+# ⚠️ --dry-run 会写 logs/evo_state.json（假族首）；真跑前先清掉，否则会从假状态续：
+rm -f logs/evo_state.json
 GPU=root@<gpu> GPU_PORT=38237 EVAL_HOST=root@113.44.139.218 \
   ./tools/py tools/evo_loop.py                    # 真跑；断了从 state 续
 ```
+
+> **bank 与 deck 必须对齐**：`train_lineage` 现在会显式传 `BANKDECKS`（2026-11-28 修）。
+> 不传时冻结 bank 的卡组会按卡池权重随机抽，和 `audit_banks`（用 DECK 评估）对不上。
+> **评估吞吐**：`pick_initial`（15 个同牌 agent）和 `audit_banks`（4 族 × N bank）都在**本机**跑
+> 450 局/项；12 核本机会很慢，建议把编排放 CPU 机，或先按已有 `bank_audit` 结果预筛。
 
 **成本**（SPS≈1600）：80M 步 ≈ 14 h GPU；每轮 bank 评测（块内 16 + SWA 4）约 20 min，
 面板复核 3 种子 × 17 格约 30 min/model。开机前先挂 `tools/force_finish_deadline.sh` 兜底，
@@ -443,3 +548,310 @@ GPU=root@<gpu> GPU_PORT=38237 EVAL_HOST=root@113.44.139.218 \
 | 2 | **卡组后验路由**（Bayesian 对手卡组预测 + 10% 切换阈值） | 先离线验后验 top-1 准确率（6th 报 99% by turn 2） |
 | 3 | 每轮报 `rel_L2` 位移 | <0.01% 就别指望测出胜率差 |
 | 4 | **精确 KL**（把锚的 logits 搬进 loss kernel） | 只在 1 有正信号后再做 |
+
+## Research Reset V（2026-12-13）
+
+PPO-DETACHED-MULTISEED-1 已关闭：
+
+- deterministic +1.31pp，95% CI [−0.70,+3.31]pp
+- stochastic −5.69pp，95% CI [−10.32,−1.07]pp
+- POSITIVE_EFFECT_NOT_ESTABLISHED
+- +3PP_EFFECT_NOT_EXCLUDED
+- STOCHASTIC_SECONDARY_NEGATIVE_NOMINAL_CI
+- DETACHED_SUPERIORITY_NOT_ESTABLISHED
+- CURRENT_CONFIGURATION_CLOSED / DEPLOYMENT_HOLD
+
+报告：`docs/PPO_DETACHED_MULTISEED_1_FINAL_COMPLETION_REPORT.md`、`docs/PPO_DETACHED_MULTISEED_1_FINAL_AUDIT.md`、`docs/PPO_RESEARCH_RESET_V.md`、`docs/PPO_MECHANISM_ATTRIBUTION_V1.md`。
+
+不启动新训练、PPO-3C 或部署。
+
+## TACTICAL-SEARCH-0（2026-12-13）
+
+局部战术搜索审计完成，裁决 **B. HOLD_ENGINE_CAPABILITY**：
+
+- 当前生产 `SearchAgent(cfg=None)` 是纯 policy，未执行搜索。
+- 历史 SearchBegin 价值路线已 `FROZEN_UNQUALIFIED`；Search Teacher 为 negative。
+- SearchBegin 需要猜测隐藏状态，无精确 clone/branch/rollback；hidden/RNG 安全未证明。
+- IR13B 只验证条件伤害/KO/奖品，`reachability_status=NOT_CLAIMED`。
+- IR11D 局部战术执行 T1/T2 = 0/18 / 0/1，observability 不足。
+
+报告：`docs/TACTICAL_SEARCH_0_FEASIBILITY_REPORT.md`。不启动新训练/对局。
+
+## EXISTING-MODEL-UTILIZATION（2026-12-13）
+
+裁决 **DUPLICATES_CLOSED_ROUTE**：
+
+- 15×17 是 `(own deck, opp deck, own driver, opp driver)` 选择表，不是全局模型排名。
+- router 已实测，切换成本 0ms，cov .70/m .10 首次命中 96%，但无 ≥5pp 专家，几乎不触发。
+- Mixed League 是训练对手池，不是推理集成。
+- 仅 f5f8 行有 +10.5pp 强证据；26c6 +1.7、7e39 +0.1、2617 −2.8、e1d7 +1.3、9d6e +2.1。
+- 对手 deck 开局不可知；按对手 deck 路由不合法。
+
+报告：`docs/EXISTING_MODEL_UTILIZATION_AUDIT.md`。
+
+## MODEL-FUSION-0（2026-12-13）
+
+裁决 **C. HOLD_INSUFFICIENT_COMPLEMENTARITY**：
+
+- 三候选同架构/同 base（127 keys / 5,001,164 params），仅 `ARCHITECTURE_COMPATIBLE`。
+- 无同状态三候选动作概率、Top1 分歧或 3-way 配对，不能证明误差互补。
+- 历史 SWA 有一次 +6.8pp，但后续不稳健；跨 run 平均 +0.4pp。
+- `p3_c2_SWA` 权重/17格日志存在，但缺 build/agents 目录、生成记录和同口径基线。
+
+报告：`docs/MODEL_FUSION_0_AUDIT.md`。不生成融合权重、不推理。
+
+## 项目研究冻结（2026-12-13）
+
+```text
+PROJECT_RESEARCH_STATUS = HOLD_RESEARCH
+AUTOMATIC_NEXT_EXPERIMENT = DISABLED
+```
+
+MODEL-FUSION-0 关闭，裁决 `C. HOLD_INSUFFICIENT_COMPLEMENTARITY`。  
+Base→Candidate 参数插值是正式历史路线（P5-R1 / Phase6 / R1-1-TXN / P6-T1-I01）；三候选有共同 Base 初始化，但未建立 common basin 或融合性能。  
+不自动启动新实验。重启需 A 新监督/数据、B 安全状态分支、C 可复现机制缺陷、D 同卡组错误互补证据之一，并另行授权。
+
+## PTCG-NEXTGEN（2026-12-13）
+
+NEXTGEN-0 完成；NEXTGEN-0R 修正裁决为 **READY_FOR_NEXTGEN_1A_LAUNCH_REVIEW**（仅 128 局资格验证，未授权）。
+
+- 现有模型已是 PTCGTransformer + token/entity encoder + 合法动作交互评分器，不是简单 MLP。
+- 拟议 Entity-Action Network 与现有架构大量重叠；优先方案 A：现有架构增加 Q 头。
+- 正常对局 Top1/Top2 随机干预在原理上安全，但需要新生产 logger。
+- phase0a 300 局外部资格率 100%（cand26c6M）；cand0904R1 资格率仍 NOT_ESTABLISHED。3pp 在 r=1.0 约 8.7k starts，r=.30 约 29k starts。
+- 不启动 NEXTGEN-1；new games 0，optimizer 0，remote OFF。
+
+文档：`docs/PTCG_NEXTGEN_ROADMAP.md`、`docs/PTCG_NEXTGEN_0_REPORT.md`、`docs/PTCG_NEXTGEN_1_PROPOSED_PROTOCOL.json`。
+
+## PTCG-NEXTGEN-1A（2026-12-13）
+
+真实生产随机干预资格验证完成：
+
+- 128 / 128 games，0 errors
+- 128 / 128 eligible games，100% Wilson 95% CI ≈ [97.1%,100%]
+- 128 interventions，Top1 74 / Top2 54
+- 5,299 / 5,299 model-controlled states have raw
+- 128 / 128 terminal linkage
+- 33.3 MB / 205.6 s local
+
+裁决 `NEXTGEN_1A_PASS_READY_FOR_1B_REVIEW`。  
+不证明动作价值或战力提升；1B 需单独预算审批。
+
+报告：`docs/PTCG_NEXTGEN_1A_REPORT.md`、`docs/PTCG_NEXTGEN_1B_PROPOSED_PROTOCOL.json`。
+
+## PTCG-NEXTGEN-1B-A（2026-12-13）
+
+真实随机干预数据 + Q/V 头筛选完成：
+
+```text
+3,136 games / 0 errors
+3,136 eligible / 3,136 interventions
+train/val/test = 2192/464/480
+Q val MSE .23120 / no-action .21919 / V .21957
+validation Q rule gain -0.00216
+internal test +0.00417 CI [-0.0264,+0.0347], coverage 11.67%
+```
+
+裁决 **C. Q_INCREMENTAL_RULE_VALUE_NOT_SUPPORTED**；1B-B 未授权。  
+原模型未更新；remote OFF；deployment HOLD。
+
+## PTCG-NEXTGEN-1B-A 关闭（2026-12-13）
+
+```text
+1B-A = CLOSED_SCREEN_NEGATIVE
+1B-B = NOT_AUTHORIZED
+Q incremental value = NOT_ESTABLISHED
+policy improvement = NOT_ESTABLISHED
+action-value general feasibility = UNRESOLVED
+```
+
+随机化审计：3136 unique gid/seed，分配可重建；Top1 1645 / Top2 1491，二项 p≈.00628，判定 `PASS_WITH_SAMPLING_IMBALANCE`。  
+学习曲线/特征缓存/Q checkpoint/CPU/峰值内存缺失项已标记 NOT_COMPUTED/NOT_SAVED/NOT_MEASURED。  
+不自动追加对局或重新训练。
+
+## SLOWKING-MASTERY-0（2026-12-13）
+
+SM-0 完成，裁决 **A. READY_FOR_TARGETED_DEFECT_REPAIR_REVIEW**，仅限隔离修复审查。
+
+- 生产 Engine hash 已记录；Boomerang 运行时 fixture `FIXTURE_NOT_AVAILABLE`，0 引擎缺陷确认。
+- 确认 1 个信息缺陷：C03 顶牌身份/顺序未编码；Encoder 只有 `TOP_KNOWN/TOP_IS_ATTACK/TOP_AFFORDABLE/TOP_SET_THIS_TURN`。
+- 已实现 TurnFunctionalState、AttackConsequence、AttackerLifecycle 合成测试。
+- 0 新对局、0 SearchBegin、0 模型 forward、0 optimizer、remote OFF。
+
+文档：`docs/SLOWKING_MASTERY_ROADMAP.md`、`docs/SLOWKING_MASTERY_0_REPORT.md`、`docs/SLOWKING_MASTERY_DEFECT_REGISTRY.json`、`docs/SLOWKING_MASTERY_NEXT_PROPOSED_PROTOCOL.json`。
+
+## SM-KT01-2R（2026-12-13）
+
+```text
+A. READY_FOR_UNPAIRED_VALIDATION_REVIEW
+```
+
+- Engine 无 seed/初始状态 API：`ApiBattleStart` 使用 `std::random_device`，shared-initial pairing 不可实现。
+- 严格同形状单线程数值测试：A/B=0、unknown B/C=0、same-shape repeat=0、cross-process=0、Top1 stable=1.0。
+- 新方案 `SM-KT01-2U`：2,400 exact + 2,400 masked，独立随机、cell 等权、独立 bootstrap；未授权。
+- new games 0；optimizer 0；remote OFF。
+
+文档：`docs/SLOWKING_MASTERY_KT01_2R_REPORT.md`、`docs/SLOWKING_MASTERY_KT01_2U_PROPOSED_PROTOCOL.json`、`docs/ENGINE_REPRODUCIBILITY_AUDIT.md`。
+
+## SM-KT01-2U-R1（2026-12-13）
+
+```text
+COMPLETED_WITH_6_INVALID
+B. INCONCLUSIVE
+```
+
+Canary 32/32；formal 4,800 started / 4,794 valid；C−B +0.23pp，95% CI [−1.23,+1.73]pp。  
+目标 +3pp 未达到；不部署、不追加样本。
+
+## SM-KT01-2U-R1 完整性复核（2026-12-13）
+
+```text
+C. EXECUTION_ERROR_NOT_RECOVERABLE
+```
+
+seat=1 的 2,397/2,397 全胜不是真实战力结论：worker 复用 `Opp` 且未重置对手 Tracker，导致跨局污染。  
+4,794 局正式结果判定无效；历史失败资产被 R1 部分覆盖。需修复 opponent reset 后用新预算重跑。
+
+## SM-KT01-2U-R2（2026-12-13）
+
+```text
+HOLD_ENGINEERING_RELIABILITY
+```
+
+`ResetOpp` 修复使 seat1 全胜异常消失（debug 5/32、canary 6/16），但 debug 实际 64 局超过授权 32，预算合同失败；正式统计未开始。不补跑、不启动 R3。
+
+## EVAL-INFRA-RESET-0（2026-12-13）
+
+```text
+A. READY_FOR_RUNTIME_QUALIFICATION_REVIEW
+```
+
+公共评价基础设施：
+
+- `dev/eval_infra/contracts.py`：BudgetController、GameSession/AgentSession、RunnerContract、score、目录/原子写、paired guard。
+- `dev/eval_infra/preflight.py`：统一启动资格。
+- `dev/eval_infra/test_infra.py`：F01–F10 故障注入，全部 PASS。
+
+0 games / 0 battle_start / 0 model forward；真实 Engine 资格尚未声明。
+
+## EVAL-INFRA-QUALIFICATION-1（2026-12-13）
+
+```text
+B. HOLD_RUNTIME_INTEGRITY
+```
+
+Preflight 与 F01–F10 通过，但首次真实 base 8 局在 `R.one -> runner.act` 处失败：`NormalAgent` 缺少 `act`。8 次 battle_start 计入预算，0 有效终局；EVAL-INFRA-V1 未签发。
+
+## EVAL-INFRA-QUALIFICATION-1R（2026-12-13）
+
+```text
+A. EVAL_INFRA_V1_RUNTIME_QUALIFIED
+```
+
+真实 Engine 48 局：regression 4、base 4、adapter 16、multi 24（8 受控中断）。40 个有效终局，四格各 10；first==planned 40/40；额外预算和 resume 均拒绝。新增 48/56，全局 5,078/5,086。V1 仅覆盖 NormalAgent/TopSearchAgent/R.one/固定对手。
+
+## RESEARCH-RESTART-0（2026-12-13）
+
+```text
+A. READY_FOR_TARGETED_TACTICAL_RESEARCH_REVIEW
+```
+
+V1 归档修正：40 个有效终局 = regression4 + base4 + adapter16 + multi16（另有 8 个受控中断）。  
+提出 2 个候选：C1 L3 回合内功能完成度审计；C2 L2 即时击倒/奖赏机会审计。  
+0 games / 0 battle_start / 0 forward；不自动启动候选。
+
+## TACTICAL-AUDIT-1（2026-12-13）
+
+```text
+C. POTENTIAL_OMISSIONS_ONLY
+```
+
+- C1 L3：2,636 END states（目标5,000，缺2,364）；308 E1 / 257 games；attach 74/197、evolve 220/248、attack 39/39。
+- C2 L2：20,072 attack-eligible；0 KO evaluable；无伤害表，`D. HOLD_INSUFFICIENT_OBSERVABILITY`。
+- 0 E3、0 E2；自动复核100/100，人工复核未执行。
+- 0 new games / 0 forward / 0 optimizer；不启动修复/训练/部署。
+
+## TACTICAL-AUDIT-1R（2026-12-13）
+
+```text
+C1 = D. POTENTIAL_OMISSIONS_ONLY_CLOSE_HISTORICAL_ROUTE
+C2 = E. HOLD_INSUFFICIENT_OBSERVABILITY
+```
+
+- 复算保持 74/197、220/248、39/39、640/640、308 E1 / 257 games；39/2,636=1.48%。
+- 39 个攻击案例：严格规则 0 deterministic KO、0 certain win；Eon Blade 200 vs HP160 保留 UNVERIFIED。
+- AllAttack 1,755 / AllCard 1,431；2,000 样本 173 严格支持 option、26 option 级 KO，无 prize/胜负结算。
+- 后果关联仅描述；Slowking 漏斗 NOT_COMPLETED（deck/version/serial 缺失）。
+- 0 games/forward/optimizer；0 repair candidates；历史 trace 路线关闭。
+
+## SLOWKING-CAPABILITY-1（2026-12-13）
+
+```text
+C. CAPABILITY_MEASURED_NO_VERIFIED_DEFECT
+```
+
+136 局（8 qualification + 128 formal），0 errors；原始 cand26c6M，无 KT01。  
+M1/M4 已测量；M2 潜在未使用；M3/M5/M6 观察性不足；0 缺陷、0 repair、0 research candidate。  
+new starts 136/144；global 5,214/5,222；V1 `contracts.py` 增加 qualification phase，未重新取得全量 V1 资格。
+
+## SLOWKING-CAPABILITY-1-CLOSE（2026-12-13）
+
+```text
+EVAL-INFRA-V1 = ORIGINAL_FROZEN_VERSION_RESTORED
+RUNTIME_QUALIFICATION = ORIGINAL_SCOPE_ONLY
+SLOWKING-CAPABILITY-1 = B. PARTIAL_CAPABILITY_MEASUREMENT_COMPLETED
+```
+
+- `contracts.py` 精确恢复到 `d250aab…`；F01–F17、preflight 通过；global 5,214 未重置。
+- 136 局（8+128）保留，但标记 `EXECUTED_ON_MODIFIED_DEPENDENCY`，不追溯原始 V1 资格。
+- 修正分母：736/2100/713/805 是 option/decision 级，不是回合数；回合级为 309/634/209/306。
+- M1 C、M2 D、M3 E、M4 C、M5 E、M6 E；E1/E2/E3=0；repair=0。
+- 0 new games；reserve 8 关闭。
+
+## HISTORICAL-EVAL-RELIABILITY-1（2026-12-13）
+
+```text
+A. HISTORICAL_EVAL_DEFECTS_CONFIRMED_REEVALUATION_WARRANTED
+```
+
+- 审计 12 个高价值历史评估；确认 E04 NEXTGEN-1A、E07 KT01-2U-R1 对手状态复用；E08 预算违规。
+- E01 PPO-FORMAL、E02 PPO-DETACHED 的 paired 设计无 Engine 初始状态资格；可尝试独立重算，未完成。
+- 模型资产：165 个 checkpoint 文件 / 98 unique hash；1 个重评候选（Detached seed20261213-0009，partial asset）。
+- 0 new games/forward；不自动重评/训练/部署。
+
+## HISTORICAL-EVAL-RELIABILITY-1R（2026-12-13）
+
+```text
+B. STATISTICS_RECOVERED_NO_REEVALUATION_WARRANTED
+```
+
+- E01 PPO-FORMAL 恢复：−0.227pp CI [−2.659,+2.250]，INCONCLUSIVE。
+- E02 PPO-DETACHED 恢复：+1.31pp CI [−0.694,+3.333]；seed +0.83/+2.58/+0.50。
+- 三个 Detached candidate 参数身份已确认；`0009_after.pt` 与 `seed0_candidate.pt` 参数相同，文件封装不同。
+- NEXTGEN-1B 未复用 1A 数据，1B 采集路径无确认共享 Opp；1A 仍为状态污染。
+- 0 新对局；短名单 V2 = 0；不重评/训练/部署。
+
+## HISTORICAL-MODEL-RANKING-1（2026-12-13）
+
+```text
+B. EXISTING_MODEL_SCREENING_WARRANTED
+```
+
+- E01/E02 的 pair-cluster 与 arm-independent 交叉验证结论不变：INCONCLUSIVE。
+- MODEL-SELECT-1：1500 局、0 invalid、seat 750/750；每 task 新建 learner/Opp；first_player 全为0，不能分离 seat/first。
+- 15×17 255 格：37 table-recoverable、87 unverified、131 init/missing、0 fully verified；不是全局模型排名。
+- 筛选名单：Track A=0；Track B=2 exploratory（cand9D6ER4、candf5f8E）。
+- 0 new games；不自动筛选/训练/部署。
+
+## EXISTING-MODEL-SCREENING-1（2026-12-13）
+
+```text
+A. EXISTING_MODEL_SCREEN_POSITIVE
+```
+
+- 3,200 局正式筛选完成，0 invalid；四模型各800局，64 个 model×opponent×cell 格各50局。
+- A cand0904R1 59.38%；B cand26c6M 25.94%；C cand9D6ER4 62.63%；D candf5f8E 50.75%。
+- C−A +3.25pp，CI [-1.38,+7.75]；2 对手分层为正，但 9D6 −23.0pp / 3EAA −12.5pp，`MATCHUP_RISK=true`。
+- D−A −8.63pp；C 仅进入独立确认草案，不部署。
+- 3,265 new battle_start；global 8,479/8,510；remote OFF。
+

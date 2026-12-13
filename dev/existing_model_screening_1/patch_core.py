@@ -1,0 +1,7 @@
+from pathlib import Path
+p=Path('/home/zhang/code/kaggle/the-pokemon-company/dev/existing_model_screening_1/core.py')
+s=p.read_text()
+s=s.replace("class Agent:\n", "class Agent:\n")
+s=s.replace("    def act(self,obs):\n        sel=obs.get('select');cur=obs.get('current') or {}\n        a=self.sa.agent(obs)\n        if not isinstance(a,list):a=list(a)\n        self.actions.append({'turn':cur.get('turn'),'select_type':sel.get('type') if sel else None,'options_len':len(sel.get('option') or []) if sel else 0,'action':a,'proposed_action':a,'submitted_action':a,'control_path':'MODEL_CONTROLLED'})\n        return a\n", "    def _act(self,obs):\n        sel=obs.get('select');cur=obs.get('current') or {}\n        a=self.sa.agent(obs)\n        if not isinstance(a,list):a=list(a)\n        rec={'turn':cur.get('turn'),'select_type':sel.get('type') if sel else None,'options_len':len(sel.get('option') or []) if sel else 0,'action':a,'proposed_action':a,'submitted_action':a,'control_path':'MODEL_CONTROLLED'}\n        self.actions.append(rec)\n        return a,rec\n\nclass Learner(Agent):\n    def act(self,obs):\n        return self._act(obs)\n\nclass Opponent(Agent):\n    def act(self,obs):\n        return self._act(obs)[0]\n")
+s=s.replace("learner=Agent(task['model_path'],task['deck_path']);opp=Agent(task['opponent_path'],task['opponent_deck_path'])", "learner=Learner(task['model_path'],task['deck_path']);opp=Opponent(task['opponent_path'],task['opponent_deck_path'])")
+p.write_text(s);print('patched learner/opponent')
