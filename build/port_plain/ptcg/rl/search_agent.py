@@ -463,7 +463,7 @@ class SearchAgent:
         return self._leaf(obs, me, trs)
 
     # -- the agent --------------------------------------------------------
-    def agent(self, obs_dict, budget_s=None):
+    def _agent(self, obs_dict, budget_s=None):
         """budget_s: soft wall-clock allowance for THIS decision. The
         rollout loop stops opening new rollouts once exceeded; with no
         completed rollouts (or no budget for even one) it degrades to
@@ -580,3 +580,18 @@ class SearchAgent:
                     or mean[best] < mean[pol] + need):
                 best = pol
         return [best]
+
+    def agent(self, obs_dict, budget_s=None):
+        ans = self._agent(obs_dict, budget_s)
+        try:
+            if getattr(self, "_suppress_hist", False):
+                return ans
+            sel = obs_dict.get("select")
+            if sel is not None and ans and self.tracker is not None:
+                opts = sel.get("option") or []
+                i = int(ans[0])
+                if 0 <= i < len(opts):
+                    self.tracker.record_action((obs_dict.get("current") or {}).get("turn", 0), True, opts[i])
+        except Exception:
+            pass
+        return ans

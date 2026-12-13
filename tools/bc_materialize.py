@@ -169,6 +169,8 @@ def iter_game_frames(path: pathlib.Path, agents_pool: dict, want_seats=None, kee
     turn_ord = [0, 0]                       # 当前帧属于该座位的第几个回合（0 起算）
     for ag_ in agents_pool.values():        # 每局只 reset，不重建（重建是主要开销）
         ag_.agent(dict(select=None))
+        ag_._hist_pending = None
+        ag_._suppress_hist = False
     out = []
     for t, j, obs, act in iter_decisions(steps):
         if not isinstance(act, list) or not act or not isinstance(act[0], int):
@@ -179,6 +181,20 @@ def iter_game_frames(path: pathlib.Path, agents_pool: dict, want_seats=None, kee
         call.setdefault("remainingOverageTime", 600.0)
         call["player"] = j
         call["step"] = t
+        # own-only history: record the previous action for this seat before
+        # encoding the current decision; current action must not leak in.
+        _prev = getattr(a, "_hist_pending", None)
+        if _prev is not None:
+            try:
+                a.tracker.record_action(*_prev)
+            except Exception:
+                pass
+        _sel0 = call.get("select") or {}
+        _opts0 = _sel0.get("option") or []
+        if 0 <= int(act[0]) < len(_opts0):
+            a._hist_pending = (int((call.get("current") or {}).get("turn", 0)), True, _opts0[int(act[0])])
+        else:
+            a._hist_pending = None
         try:
             if fast:
                 # ── 免前向推进（2026-11-04）────────────────────────────────
@@ -230,7 +246,11 @@ def iter_game_frames(path: pathlib.Path, agents_pool: dict, want_seats=None, kee
                             int(rew[j] > 0) if j < len(rew) else 0))
                 continue
 
-            a.agent(call)                   # 推进 tracker / forced_run
+            a._suppress_hist = True
+            try:
+                a.agent(call)               # 推进 tracker / forced_run
+            finally:
+                a._suppress_hist = False
             sel = call.get("select") or {}
             if early_turns > 0:
                 tt = int(((call.get("current") or {}).get("turn")) or 0)

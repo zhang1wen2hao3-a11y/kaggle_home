@@ -78,7 +78,7 @@ echo
 
 # ── ① 预检（一次把能静默失败的地方全查掉）────────────────────────────
 mkdir -p "$OUT" logs 2>/dev/null || mkdir -p logs
-"$PY" - "$ANCHOR" "$POOL" "$DWF" "native/ptcg_tables_field.bin" <<'EOF' || exit 1
+"$PY" - "$ANCHOR" "$POOL" "$DWF" "${PTCG_TABLES:-native/ptcg_tables_field.bin}" <<'EOF' || exit 1
 import glob, os, struct, sys
 
 anchor, pool, wf, tables = sys.argv[1:5]
@@ -210,9 +210,24 @@ cp -f "$INIT" "$RD/init.bin"
 
 # ★ PYTHONUNBUFFERED：否则 python 块缓冲（~8KB）会让 logs/$RUN.log 滞后 ~27 epoch，
 #   在线 watcher / 监控全都看滞后数据（曾导致基线错位与"日志卡住"误判）
-PYTHONUNBUFFERED=1 PYTHONPATH=data:.:native PTCG_TABLES=native/ptcg_tables_field.bin OMP_WAIT_POLICY=PASSIVE \
+# ★ 2026-11-25：把 14th place 的稳定化旋钮暴露出来（默认值与旧行为逐位一致）
+#   ANNEAL_LR=1        → 去掉 --no-anneal-lr（启用 cosine 退火），配合 MIN_LR_RATIO/WARMUP
+#   MIN_LR_RATIO=0.1   → cosine 下限（占 --lr 的比例）
+#   WARMUP_EPOCHS=2    → 前 N 个 epoch 线性 warm-up
+#   ACCUM_MINIBATCHES=4→ 4× 有效 batch（14th：82%→89%）
+#   MIX_SELF=1.0       → 未打标签行全做自对弈（默认 0.98 ⇒ 2% 随机对手）
+ANNEAL_FLAG="--no-anneal-lr"
+[ "${ANNEAL_LR:-0}" = 1 ] && ANNEAL_FLAG=""
+ANN_TOT=$(( T / (AG * 64) ))
+ANN_ARGS=""
+[ "${ANNEAL_LR:-0}" = 1 ] && ANN_ARGS="--min-lr-ratio ${MIN_LR_RATIO:-0.1} --lr-anneal-from-step 0"
+[ "${WARMUP_EPOCHS:-0}" -gt 0 ] 2>/dev/null && ANN_ARGS="$ANN_ARGS --lr-warmup $WARMUP_EPOCHS"
+[ "${ACCUM_MINIBATCHES:-0}" -gt 0 ] 2>/dev/null && ANN_ARGS="$ANN_ARGS --accum-minibatches $ACCUM_MINIBATCHES"
+[ -n "${ANN_ARGS// /}" ] && echo "  稳定化：$ANN_ARGS（总 epoch≈$ANN_TOT）"
+
+PYTHONUNBUFFERED=1 PYTHONPATH=data:.:native PTCG_TABLES="${PTCG_TABLES:-native/ptcg_tables_field.bin}" OMP_WAIT_POLICY=PASSIVE \
 "$PY" native/train_native.py --run-name "$RUN" \
-  --timesteps "$T" --no-anneal-lr \
+  --timesteps "$T" $ANNEAL_FLAG $ANN_ARGS \
   --total-agents "$AG" --minibatch "$MB" --num-threads "$THREADS" --cudagraphs "$CG" \
   --lr "$LR" --seed "$SEED" --checkpoint-interval "$CHECKPOINT_INTERVAL" \
   --deck-pool "$POOL" --deck-weights-file "$DWF" \
@@ -220,6 +235,8 @@ PYTHONUNBUFFERED=1 PYTHONPATH=data:.:native PTCG_TABLES=native/ptcg_tables_field
   --p-anchor-learner "$P_ANCHOR_LEARNER" --p-anchor-self-opp "$P_ANCHOR_SELF_OPP" --p-anchor-league-opp "$P_ANCHOR_LEAGUE_OPP" \
   ${BANKS:+--league-ckpts "$BANKS" --league-pct "$LEAGUE_PCT"} \
   ${BANKDECKS:+--bank-decks "$BANKDECKS"} \
+  ${MIX_SELF:+--mix-self "$MIX_SELF"} \
+  ${KL_ANCHOR:+--kl-anchor-bin "$KL_ANCHOR" --kl-anchor-coef "$KL_COEF"} \
   ${GAE_LAMBDA:+--gae-lambda "$GAE_LAMBDA"} \
   ${ENT_COEF:+--ent-coef "$ENT_COEF"} \
   2>&1 | tee "logs/$RUN.log" | grep -E "anchor decks resolved|bank decks|deck weights|REJECTED|epoch 5 |epoch 10 |final"

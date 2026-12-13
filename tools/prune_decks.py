@@ -209,6 +209,9 @@ def main(argv=None):
             reasons.append("维护表里没有任何对局数据（下一步：tools/run_seeds_new_decks.sh）")
         elif reasons:
             status = "保留"
+        elif s_val is None:
+            status = "保留"
+            reasons.append("有格压力但缺强度汇总值（新接进来的牌），先保留")
         elif weakest and (p_max is None or p_max < MIN_PRESSURE) and (c_val or 0) < MIN_COVERAGE:
             status = "淘汰"
             reasons.append(f"三项同时成立：强度全场最低 {s_val*100:.1f}% + 无格压力（最高 {p_max*100:.0f}%）"

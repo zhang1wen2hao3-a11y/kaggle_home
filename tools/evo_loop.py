@@ -85,6 +85,9 @@ def sh(cmd, check=True, capture=False, quiet=False, timeout=None):
 def cfg():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--train-only", action="store_true",
+                    default=os.environ.get("TRAIN_ONLY", "0") == "1",
+                    help="只训练 4 族（4×4M），不做任何预评估/块间评估/晋级；候选留给 CPU 侧评估")
     ap.add_argument("--deck", default=os.environ.get("DECK", "dunsparce_abra__9d6e"))
     ap.add_argument("--rounds", type=int, default=int(os.environ.get("ROUNDS", 5)))
     ap.add_argument("--lineages", type=int, default=int(os.environ.get("LINEAGES", 4)))
@@ -136,13 +139,22 @@ def gpu_sh(remote_cmd, check=True):
     return sh(f"ssh {ssh_opts(True)} {GPU} '{remote_cmd}'", check=check)
 
 
+def scp_opts():
+    """scp 的选项：端口用大写 -P（ssh_opts 里的 -p 是 ssh 的，scp 会把它当 preserve 标志）。"""
+    port = os.environ.get("GPU_PORT", "22")
+    return ("-o BatchMode=yes -o LogLevel=ERROR -o StrictHostKeyChecking=no "
+            "-o UserKnownHostsFile=/dev/null -o ConnectTimeout=25 -P " + port)
+
+
 def gpu_pull(remote_path, local_path):
     os.makedirs(os.path.dirname(local_path) or ".", exist_ok=True)
     if DP:
         log(f"  [dry] scp GPU:{remote_path} → {local_path}")
         return
-    subprocess.run(f"scp -q {ssh_opts(True)} {GPU}:{remote_path} {local_path}",
-                   shell=True, env=ENV, check=False)
+    r = subprocess.run(f"scp -q {scp_opts()} {GPU}:{remote_path} {local_path}",
+                       shell=True, env=ENV, capture_output=True, text=True)
+    if r.returncode != 0:
+        raise SystemExit(f"✗ scp 拉回失败：{remote_path} → {local_path}\n{r.stderr[-400:]}")
 
 
 def eval_host_up():
@@ -190,23 +202,41 @@ def stage_deck_agent(agent_name):
     return f"build/agents/{agent_name}"
 
 
-def bank_agents(deck_csv):
-    """冻结 bank → 可评测 agent（镜像牌表）。缺 .bin 就先从 GPU 拉。"""
+def _bank_key(b):
+    """bank 的唯一短名：用完整文件名 stem（避免 a_0bf5 / b_0bf5 撞成同一个）。"""
+    return "bank_" + os.path.splitext(os.path.basename(b))[0]
+
+
+def bank_decks():
+    """每个 bank 的卡组（pool_field 短名）；BANKDECKS 为空 ⇒ 全部 = DECK（同牌 league）。"""
+    bs = [b for b in BANKS.split(",") if b.strip()]
+    if not BANKDECKS:
+        return [DECK] * len(bs)
+    ds = [d.strip() for d in BANKDECKS.split(",") if d.strip()]
+    assert len(ds) == len(bs), f"✗ BANKDECKS({len(ds)}) 与 BANKS({len(bs)}) 数量不一致"
+    for d in ds:
+        assert os.path.exists(f"decks/pool_field/{d}.csv"), f"✗ 缺卡组 decks/pool_field/{d}.csv"
+    return ds
+
+
+def bank_agents(deck_csv=None):
+    """冻结 bank → 可评测 agent（各用**自己**的牌表）。缺 .bin 就先从 GPU 拉。"""
+    decks = bank_decks()
     if DP:
         return [f"build/agents/{n}" for n in _bank_names()]
     out = []
-    for b in BANKS.split(","):
-        nm = "bank_" + os.path.basename(b).split(".")[0].split("_")[-1]
+    for b, dk in zip(BANKS.split(","), decks):
+        nm = _bank_key(b)
         local = f"models/ppo/{nm}.bin"
         if not os.path.exists(local) or os.path.getsize(local) != BIN_BYTES:
             gpu_pull(b, local)
             assert os.path.getsize(local) == BIN_BYTES, f"✗ bank 拉回不完整：{local}"
-        out.append(stage(nm, bin_to_pt(local, nm), deck_csv))
+        out.append(stage(nm, bin_to_pt(local, nm), f"decks/pool_field/{dk}.csv"))
     return out
 
 
 def _bank_names():
-    return [("bank_" + os.path.basename(b).split(".")[0].split("_")[-1]) for b in BANKS.split(",")]
+    return [_bank_key(b) for b in BANKS.split(",")]
 
 
 def eval_bank(cand_dir, opp_dirs, name, n=None, seed=None):
@@ -322,7 +352,8 @@ def ckpt_interval_epochs():
     return max(1, int(round(want)))
 
 
-def train_lineage(rnd, i, init_bin, init_name, banks_str=None, banks=None):
+def train_lineage(rnd, i, init_bin, init_name, banks_str=None, banks=None,
+                  bankdecks_str=None, do_eval=True):
     """分块训练一族：**KL 锚 = 最新的自己（last-best 棘轮）**，不是整轮钉在起点。
 
     每块 STEPS/BREAKPOINTS 步；块 k 的 INIT = 上一块的输出，KL_ANCHOR = 到目前最好的那块
@@ -347,6 +378,8 @@ def train_lineage(rnd, i, init_bin, init_name, banks_str=None, banks=None):
         f"cd {PTCG_REMOTE} && "
     )
     banks_use = banks_str if banks_str is not None else BANKS
+    n_use = len([b for b in banks_use.split(",") if b.strip()])
+    bankdecks_use = bankdecks_str if bankdecks_str else ",".join([DECK] * n_use)
     cur = init_bin
     anchor_local = init_bin          # 棘轮锚（本地 .bin）
     best_w = None                    # 当前锚的 bank 胜率
@@ -355,10 +388,10 @@ def train_lineage(rnd, i, init_bin, init_name, banks_str=None, banks=None):
         ck_run = f"{run}_c{k}"
         remote_init = f"/root/{ck_run}_init.bin"
         remote_anchor = f"/root/{ck_run}_anchor.bin"
-        subprocess.run(f"scp -q {ssh_opts(True)} {cur} {GPU}:{remote_init}",
+        subprocess.run(f"scp -q {scp_opts()} {cur} {GPU}:{remote_init}",
                        shell=True, env=ENV, check=True)
         if anchor_local != cur:
-            subprocess.run(f"scp -q {ssh_opts(True)} {anchor_local} {GPU}:{remote_anchor}",
+            subprocess.run(f"scp -q {scp_opts()} {anchor_local} {GPU}:{remote_anchor}",
                            shell=True, env=ENV, check=True)
         else:
             remote_anchor = remote_init
@@ -367,7 +400,7 @@ def train_lineage(rnd, i, init_bin, init_name, banks_str=None, banks=None):
             f"OUT=/root/{ck_run} RUN={ck_run} T={chunk_t} LR={LR} AG={AG} "
             f"SEED={SEED_BASE + rnd * 10 + i + k} "
             f"CHECKPOINT_INTERVAL=1000 ANNEAL_LR=1 MIN_LR_RATIO=0.1 WARMUP_EPOCHS=0 "
-            f"BANKS={banks_use} LEAGUE_PCT={LEAGUE_PCT} "
+            f"BANKS={banks_use} BANKDECKS={bankdecks_use} LEAGUE_PCT={LEAGUE_PCT} "
             f"KL_ANCHOR={remote_anchor} KL_COEF={KL_COEF} "
             f"bash tools/db04_line.sh"
         )
@@ -375,12 +408,8 @@ def train_lineage(rnd, i, init_bin, init_name, banks_str=None, banks=None):
         gpu_pull(f"{PTCG_REMOTE}/experiments/native-{ck_run}/final.bin", chunk_bins[k])
         if not DP:
             assert os.path.getsize(chunk_bins[k]) == BIN_BYTES, f"✗ 块 {ck_run} 产物不完整"
-            # 块间体检（450 局 vs 冻结 bank）→ 决定棘轮要不要上
-            w = eval_bank(stage(ck_run, bin_to_pt(chunk_bins[k], ck_run), DECK_CSV),
-                          banks, f"{ck_run}_bank")
-            chunk_ws.append(w)
             lgw, dist, per = parse_lgw(pull_train_log(ck_run))
-            log(f"    族 {i} 块 {k}: w={w:6.2f}  锚={os.path.basename(anchor_local)}"
+            log(f"    族 {i} 块 {k}: 锚={os.path.basename(anchor_local)}"
                 + (f"  lgw={lgw:.3f}" if lgw is not None else ""))
             if lgw is not None:
                 for b, ww, nn in per:
@@ -390,13 +419,21 @@ def train_lineage(rnd, i, init_bin, init_name, banks_str=None, banks=None):
                     dict(round=rnd, lineage=init_name, chunk=k, lgw=lgw, dist=dist,
                          per_bank=[dict(bank=b, wr=ww, n=nn) for b, ww, nn in per]))
                 save_state()
-            # last-best 棘轮：不比当前最好差超过 slack 才把锚切到这一块
-            if best_w is None or w >= best_w - ANCHOR_SLACK_PP:
-                anchor_local = chunk_bins[k]
-                best_w = max(best_w or w, w)
+            if do_eval:
+                # 块间体检（450 局 vs 冻结 bank）→ 决定棘轮要不要上
+                w = eval_bank(stage(ck_run, bin_to_pt(chunk_bins[k], ck_run), DECK_CSV),
+                              banks, f"{ck_run}_bank")
+                chunk_ws.append(w)
+                log(f"    族 {i} 块 {k}: w={w:6.2f}（锚={os.path.basename(anchor_local)}）")
+                # last-best 棘轮：不比当前最好差超过 slack 才把锚切到这一块
+                if best_w is None or w >= best_w - ANCHOR_SLACK_PP:
+                    anchor_local = chunk_bins[k]
+                    best_w = max(best_w or w, w)
+            else:
+                chunk_ws.append(None)
         cur = chunk_bins[k]
     gpu_pull(f"{PTCG_REMOTE}/experiments/native-{run}_c{BREAKPOINTS - 1}/final.bin", local_bin)
-    w_txt = " ".join(f"{w:.2f}" for w in chunk_ws) if chunk_ws else "-"
+    w_txt = " ".join(f"{w:.2f}" for w in chunk_ws if w is not None) if chunk_ws else "-"
     log(f"  族 {i} 训练完成：{BREAKPOINTS} 块，块胜率 [{w_txt}]，最终锚={os.path.basename(anchor_local)}")
     return run, local_bin, chunk_bins, chunk_ws
 
@@ -450,11 +487,13 @@ def round_select(rnd, lineages, state):
     allowed, _rows = audit_banks(rnd, lineages)
     cands = []  # (kind, lineage_idx, name, bin)
     for i, (name, base_w, init_bin, bps) in enumerate(lineages):
-        banks_str = ",".join(b for b in BANKS.split(",")
-                             if "bank_" + os.path.basename(b).split(".")[0].split("_")[-1] in allowed[i])
+        pairs = [(b, dk) for b, dk in zip(BANKS.split(","), bank_decks())
+                 if _bank_key(b) in allowed[i]]
+        banks_str = ",".join(b for b, _ in pairs)
+        bankdecks_str = ",".join(dk for _, dk in pairs)
         banks_all = bank_agents(DECK_CSV)
         run, final_bin, bp_bins, chunk_ws = train_lineage(
-            rnd, i, init_bin, name, banks_str, banks_all)
+            rnd, i, init_bin, name, banks_str, banks_all, bankdecks_str)
         for k, b in enumerate(bp_bins):
             cands.append(dict(kind="bp", i=i, name=f"{run}_c{k}", bin=b, parent_w=base_w,
                               w=(chunk_ws[k] if chunk_ws else None)))
@@ -519,11 +558,12 @@ def save_state():
 def main():
     global DECK, DECK_CSV, ROUNDS, LINEAGES, STEPS, BREAKPOINTS, GATE_PP, BANK_N, PANEL_SEEDS
     global PANEL_MATCHES, LR, KL_COEF, LEAGUE_PCT, AG, EVAL_SEED, LOCAL_W, PANEL_W, MAX_TOTAL_STEPS
-    global GPU, EVAL_HOST, PTCG_REMOTE, BANKS, LOG, DP, STATE, SEED_BASE, MAX_PER_LINEAGE, PANEL_GATE
-    global BANK_LO, BANK_HI, ANCHOR_SLACK_PP
+    global GPU, EVAL_HOST, PTCG_REMOTE, BANKS, BANKDECKS, LOG, DP, STATE, SEED_BASE, MAX_PER_LINEAGE, PANEL_GATE
+    global BANK_LO, BANK_HI, ANCHOR_SLACK_PP, TRAIN_ONLY
 
     a = cfg()
     DP = a.dry_run
+    TRAIN_ONLY = bool(a.train_only)
     AG = str(a.ag)
     DECK = a.deck
     DECK_CSV = f"decks/pool_field/{DECK}.csv"
@@ -540,8 +580,20 @@ def main():
     EVAL_HOST = os.environ.get("EVAL_HOST", "")
     PTCG_REMOTE = os.environ.get("PTCG_REMOTE", "/root/ptcg_train_kit/port_repo")
     BANKS = os.environ.get("BANKS", "/root/league_g0003/bank_0.bin,/root/league_g0003/bank_1.bin")
+    # 每个 bank 的卡组（pool_field 短名，逗号分隔，与 BANKS 一一对应）。
+    # 留空 = 全部用学习者的 DECK（同牌 league，旧行为）。
+    BANKDECKS = os.environ.get("BANKDECKS", "")
     LOG = f"logs/evo_loop_{time.strftime('%Y%m%d_%H%M')}.log"
     STATE = {"round": 1, "lineages": [], "history": []}
+    if os.path.exists("logs/evo_state.json"):
+        try:
+            _st = json.load(open("logs/evo_state.json", encoding="utf-8"))
+            if isinstance(_st, dict) and _st.get("lineages"):
+                STATE = _st
+                log(f"从 logs/evo_state.json 续跑：round={STATE.get('round')}，"
+                    f"族={[x[0] for x in STATE['lineages']]}")
+        except Exception as e:
+            log(f"⚠️ logs/evo_state.json 读取失败（{e}），从头开始")
 
     if os.path.exists(DECK_CSV):
         log(f"卡组 = {DECK}  （{DECK_CSV}）")
@@ -550,12 +602,35 @@ def main():
     log(f"计划：{ROUNDS} 轮 × {LINEAGES} 族 × {STEPS/1e6:.2f}M 步 = {ROUNDS*LINEAGES*STEPS/1e6:.1f}M 步"
         f"（上限 {MAX_TOTAL_STEPS/1e6:.0f}M）；每族 {BREAKPOINTS} 块 + 1 SWA（KL 锚=最新自己）；闸门 +{GATE_PP}pp；"
         f"bank {BANK_N} 局/候选；面板 {PANEL_SEEDS}")
+    _bs = [b for b in BANKS.split(",") if b.strip()]
+    _ds = bank_decks()
+    log(f"bank：{len(_bs)} 个；卡组：" + "，".join(f"{_bank_key(b)}→{d}" for b, d in zip(_bs, _ds)))
     if not DP:
         assert GPU, "✗ 需要 GPU=root@host（或 --dry-run）"
-        assert EVAL_HOST, "✗ 需要 EVAL_HOST=root@cpu-host（或 --dry-run）"
-        if not eval_host_up():
+        if EVAL_HOST and EVAL_HOST != "-" and not eval_host_up():
             raise SystemExit(f"✗ 评估机 {EVAL_HOST} 连不上")
         gpu_sh("nvidia-smi --query-gpu=memory.used --format=csv,noheader")
+        for b in _bs:
+            gpu_sh(f"test -s {b}", check=True)
+
+    if TRAIN_ONLY:
+        assert STATE["lineages"], "✗ TRAIN_ONLY 需要 logs/evo_state.json 里已有族首（4 个）"
+        log(f"TRAIN_ONLY：{len(STATE['lineages'])} 族 × {STEPS/1e6:.2f}M 步，训练前 0 局评估；"
+            f"候选评估留到 CPU")
+        cands = []
+        for i, (name, _base_w, init_bin, _bps) in enumerate(STATE["lineages"]):
+            run, final_bin, bp_bins, _ = train_lineage(
+                1, i, init_bin, name, BANKS, None, BANKDECKS, do_eval=False)
+            for k, b in enumerate(bp_bins):
+                cands.append(dict(kind="bp", i=i, name=f"{run}_c{k}", bin=b))
+            cands.append(dict(kind="swa", i=i, name=f"{run}_swa",
+                              bin=swa(bp_bins, f"{run}_swa")))
+        os.makedirs("logs/evo", exist_ok=True)
+        json.dump(cands, open("logs/evo/train_only_candidates.json", "w", encoding="utf-8"),
+                  ensure_ascii=False, indent=1)
+        log(f"训练完成：{len(cands)} 个候选 → logs/evo/train_only_candidates.json")
+        log("下一步：CPU 起来后用 3 bank × 450（每候选 1350 局）评估/排序，再决定晋级。")
+        return
 
     # 第 1 轮族首：现有同牌 agent（最强 / 特化产物 / strong 驾驶员都在里面）
     if STATE["lineages"]:

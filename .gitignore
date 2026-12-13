@@ -73,3 +73,7 @@ build/loop_kit/
 samples/
 # 用户文档
 *.docx
+docs/
+
+# 工具缓存（required_decks/team_usage 的指纹缓存，可随时重建）
+data/cache/

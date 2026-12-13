@@ -74,15 +74,22 @@ def scan(path, my_h, opp_h, player=None):
     if len(decks) != 2 or any(len(x) != 60 for x in decks):
         return None
     hs = [dh(x) for x in decks]
-    me = 0 if (hs[0] == my_h and hs[1] == opp_h) else (1 if (hs[1] == my_h and hs[0] == opp_h) else -1)
+    me = 0 if (hs[0] == my_h and (opp_h is None or hs[1] == opp_h)) else (1 if (hs[1] == my_h and (opp_h is None or hs[0] == opp_h)) else -1)
     if me < 0:
         return None
     ag = [a.get("Name", "") for a in (d.get("info", {}).get("Agents") or [])]
     if player and player not in (ag[me] or ""):
         return None
     rw = d.get("rewards") or [0, 0]
+    # ★ 2026-11-24 修口径（**这会改变历史数字，注意**）：
+    #   ① 人类回放会把同一个 select 在相邻多行重复投递（实测一个回合里 5 帧 ATTACH，
+    #      但规则上每回合只能贴 1 次）⇒ 直接按帧累加会把人类侧放大约 2.3 倍
+    #      （旧口径：人类贴能 25.68/局 = 1.93/回合，规则上不可能）。
+    #   ② 有的文件里塞了多局（奖品数会从低值跳回 6）。两种情况都靠"**每回合布尔化**"消掉：
+    #      一个回合内出现过该类型记 1 次，与重复投递无关，也与多局无关（回合号会重置）。
     win = (0 if rw[0] > rw[1] else 1) == me
-    cnt = collections.Counter()
+    cnt = collections.Counter()        # 原始帧计数（保留，仅供对照）
+    per_turn = {}                      # turn -> set(types)   规则口径
     own_turns, first_attack, bench = set(), None, {}
     for row in d["steps"]:
         if me >= len(row):
@@ -111,10 +118,16 @@ def scan(path, my_h, opp_h, player=None):
             if not ty:
                 continue
             cnt[ty] += 1
+            if turn is not None:
+                per_turn.setdefault(int(turn), set()).add(ty)
             if ty == "ATTACK" and first_attack is None and turn is not None:
                 first_attack = int(turn) + 1
-    return dict(win=win, cnt=cnt, turns=len(own_turns), first_attack=first_attack,
-                bench2=bench.get(1, 0), bench3=bench.get(2, 0))
+    cnt_turn = collections.Counter()
+    for tys in per_turn.values():
+        for ty in tys:
+            cnt_turn[ty] += 1
+    return dict(win=win, cnt=cnt, cnt_turn=cnt_turn, turns=len(own_turns),
+                first_attack=first_attack, bench2=bench.get(1, 0), bench3=bench.get(2, 0))
 
 
 def agg(fps):
@@ -123,7 +136,7 @@ def agg(fps):
         return None
     c = collections.Counter()
     for f in fps:
-        c.update(f["cnt"])
+        c.update(f.get("cnt_turn") or f["cnt"])   # ★ 规则口径优先（每回合 ≤1 次）
     turns = sum(f["turns"] for f in fps) or 1
     fa = [f["first_attack"] for f in fps if f["first_attack"]]
     return dict(n=n, wins=sum(f["win"] for f in fps),
@@ -207,7 +220,7 @@ def main() -> int:
         dirp = parts[0]
         label = parts[1] if len(parts) > 1 and parts[1] else dirp
         who = parts[2] if len(parts) > 2 else ""
-        s = collect(dirp, my_h, opp_h, who) if opp_h else None
+        s = collect(dirp, my_h, opp_h, who)
         print(line(f"{label}（{dirp}）", s))
         if s:
             rows.append((label, dirp, who, s))

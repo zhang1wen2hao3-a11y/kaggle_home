@@ -355,6 +355,10 @@ def main():
     out = dict(cand=a.cand, protocol=dict(unit="bo3_match", matches=sum(per),
                                           seed_base=a.seed_base, per_opp=dict(zip([o[0] for o in opps], per)),
                                           workers=a.workers),
+               # ★ 2026-11-22：必须把"这一格是谁在当对手"写进结果里。
+               #   否则以后改了测试集（换更强的对手驾驶员），旧面板会被当成新口径读，
+               #   表格里就会把 R3 时期测的数标成 R4 的对手 —— 查都查不出来。
+               opp_agent={o[0]: o[1] for o in opps},
                per_opp={}, elapsed_s=round(time.perf_counter() - t0, 1))
 
     def pack(recs):

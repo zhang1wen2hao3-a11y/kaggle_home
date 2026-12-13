@@ -416,6 +416,16 @@ def encode(row: np.ndarray, obs: dict, picked: list[int],
             if any(_deficit(_T, _att, _total, a) == 0 for a in _aids):
                 g[GlobF.TOP_AFFORDABLE] = 1.0
         g[GlobF.TOP_SET_THIS_TURN] = float(getattr(tracker, "top_turn", None) == turn_now)
+    _hist = list(getattr(tracker, "history", []) or [])
+    if _hist:
+        g[GlobF.HIST_MY_ATTACK] = sum(1 for h in _hist if h[1] and h[2] == 13) / 3.0
+        g[GlobF.HIST_OPP_ATTACK] = sum(1 for h in _hist if (not h[1]) and h[2] == 13) / 3.0
+        _lm = [h for h in _hist if h[1]]
+        _lo = [h for h in _hist if not h[1]]
+        g[GlobF.HIST_MY_LAST_TYPE] = (_lm[-1][2] if _lm else -1) / 16.0
+        g[GlobF.HIST_OPP_LAST_TYPE] = (_lo[-1][2] if _lo else -1) / 16.0
+        g[GlobF.HIST_LAST_ACTOR] = 1.0 if _hist[-1][1] else 0.0
+        g[GlobF.HIST_TURN_GAP] = max(0, int(turn_now) - int(_hist[-1][0])) / 10.0
     g[GlobF.MY_HAND] = me["handCount"] / 20.0
     g[GlobF.OPP_HAND] = opp["handCount"] / 20.0
     g[GlobF.MY_BENCH] = len(me["bench"]) / 5.0

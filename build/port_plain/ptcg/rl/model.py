@@ -280,7 +280,7 @@ class PTCGTransformer(nn.Module):
         scores = self.score_mlp(torch.cat(
             [q, rr, gg, dd, q * rr], dim=-1)).squeeze(-1)
         logits = scores.masked_fill(_take(obs, "opt_mask") == 0, -1e9)
-        return dict(logits=logits, r=r, g=g, h=h, L=L,
+        return dict(logits=logits, q=q, r=r, g=g, d_vec=d_vec, h=h, L=L,
                     valid=valid, card_vec=card_vec, tok_i=tok_i)
 
     def _oracle_value(self, obs, c):

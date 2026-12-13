@@ -65,6 +65,7 @@ class InfoTracker:
         self.top_ids: list[int] = []        # known top, index 0 == top
         self.top_turn: int | None = None    # turn when the top was last set
         self._last_obs: dict | None = None
+        self.history: list[tuple] = []   # last 8 MAIN actions (turn, mine, type, card, attack)
 
     def clone(self) -> "InfoTracker":
         """Cheap copy for simulation rollouts: knowledge dicts are
@@ -80,7 +81,16 @@ class InfoTracker:
         t.top_ids = list(self.top_ids)
         t.top_turn = self.top_turn
         t._last_obs = self._last_obs
+        t.history = list(self.history)
         return t
+
+    def record_action(self, turn, mine, option: dict) -> None:
+        self.history.append((int(turn), int(bool(mine)),
+                             int(option.get("type", -1)),
+                             int(option.get("cardId") or 0),
+                             int(option.get("attackId") or 0)))
+        if len(self.history) > 8:
+            self.history.pop(0)
 
     # ------------------------------------------------------------------ logs
     def _consume_logs(self, logs: list[dict], opp_index: int) -> None:

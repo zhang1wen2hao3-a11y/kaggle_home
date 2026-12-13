@@ -27,6 +27,15 @@ AT="${AT:-}"; WAIT_MIN="${WAIT_MIN:-}"
 PULL_CMD="${PULL_CMD:-}"; LOG="${LOG:-logs/force_finish_$(echo "$HOST" | tr -d '@.').log}"
 SSHOPT="-o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=10 -p $PORT"
 say() { echo "[$(date +%H:%M:%S)] $*" | tee -a "$LOG"; }
+# Bind this deadline to the current boot. A later user's power-on is a new
+# lease, never permission for an old local sleeper to shut down that boot.
+EXPECTED_BOOT=$(timeout 20 ssh $SSHOPT "$HOST" 'cat /proc/sys/kernel/random/boot_id') || exit 1
+[[ "$EXPECTED_BOOT" =~ ^[0-9a-f-]{36}$ ]] || exit 1
+same_boot() {
+  local observed_boot
+  observed_boot=$(timeout 20 ssh $SSHOPT "$HOST" 'cat /proc/sys/kernel/random/boot_id') || return 1
+  [ "$observed_boot" = "$EXPECTED_BOOT" ]
+}
 
 if [ -n "$AT" ]; then
   # 固定时钟点：算到那个时刻的秒数；已经过了今天的点就按明天算（跨零点安全）
@@ -39,11 +48,15 @@ else
   say "兜底已挂：$HOST:$PORT 在 $WAIT_MIN 分钟后强制关机（主链若先完成会先关，本兜底随之失效）"
 fi
 sleep "$secs"
+if ! same_boot; then
+  say "取消旧兜底：原开机已结束或主机不可达，不触碰后续开机"
+  exit 0
+fi
 
 if [ -n "$PULL_CMD" ]; then
   say "到点：最后尝试拉一次结果"
   if eval "$PULL_CMD" >> "$LOG" 2>&1; then say "  ✓ 最后一次拉取成功"; else say "  ⚠️ 最后一次拉取失败（仍照常关机，缺口见本日志）"; fi
 fi
 say "强制关机 $HOST"
-timeout 40 ssh $SSHOPT "$HOST" 'sync; nohup shutdown -h now >/dev/null 2>&1 & sleep 2; echo bye' >> "$LOG" 2>&1
+timeout 40 ssh $SSHOPT "$HOST" "test \"\$(cat /proc/sys/kernel/random/boot_id)\" = '$EXPECTED_BOOT' && { sync; nohup shutdown -h now >/dev/null 2>&1 & }" >> "$LOG" 2>&1
 say "DONE"

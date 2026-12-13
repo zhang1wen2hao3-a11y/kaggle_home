@@ -185,7 +185,13 @@ class GlobF:
     TOP_IS_ATTACK = 55      # top card has a usable attack
     TOP_AFFORDABLE = 56     # that attack is affordable with current active energy
     TOP_SET_THIS_TURN = 57  # top was set this turn
-    # 58..63 reserved
+    # 58..63: recent public MAIN-action history (last 8 events)
+    HIST_MY_ATTACK = 58     # my attacks in history / 3
+    HIST_OPP_ATTACK = 59    # opp attacks in history / 3
+    HIST_MY_LAST_TYPE = 60  # my last MAIN action type / 16
+    HIST_OPP_LAST_TYPE = 61 # opp last MAIN action type / 16
+    HIST_LAST_ACTOR = 62    # 1 if last MAIN action was mine
+    HIST_TURN_GAP = 63      # turns since last history event / 10
 
 class DecInt:
     SELECT_TYPE = 0

@@ -75,16 +75,29 @@ def decks_of(steps: list):
     返回 {座位: [60 个 cardId]}；缺失的座位不出现。
     """
     out: dict[int, list] = {}
-    for t in range(len(steps or []) - 1):
+
+    def _is_deck(act):
+        return bool(act) and len(act) == 60 and all(isinstance(x, int) for x in act)
+
+    n = len(steps or [])
+    for t in range(n):
         for j, ent in enumerate(steps[t] or []):
-            if not ent or j >= len(steps[t + 1] or []):
+            if not ent:
+                continue
+            # ① 交卡组那一步的 action 可能就记在**本步**（opponent seat 常见：t=0 空、t=1 才出 60 张）
+            if j not in out and _is_deck(ent.get("action")):
+                out[j] = list(ent.get("action"))
+            # ② 也可能记在**下一步**（learner seat 常见）
+            if j in out or t + 1 >= n:
+                continue
+            if j >= len(steps[t + 1] or []):
                 continue
             sel = (ent.get("observation") or {}).get("select")
             if sel is not None:
                 continue
-            act = (steps[t + 1][j] or {}).get("action")
-            if act and len(act) == 60 and all(isinstance(x, int) for x in act):
-                out[j] = list(act)
+            nxt = (steps[t + 1][j] or {}).get("action")
+            if _is_deck(nxt):
+                out[j] = list(nxt)
         if len(out) >= 2:
             break
     return out

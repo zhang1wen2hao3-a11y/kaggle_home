@@ -38,6 +38,10 @@ import torch                  # noqa: E402
 import torch.nn.functional as F  # noqa: E402
 
 from ptcg.rl.search_agent import SearchAgent  # noqa: E402
+from ptcg.rl.encoder import OFFSETS  # noqa: E402
+TTA_G = None
+_H0 = OFFSETS["global_f"][0] + 58
+_H1 = _H0 + 6
 
 
 def build_policy(device: str, agent_dir=None):
@@ -141,6 +145,9 @@ def evaluate(policy, X, y, device, bs=512, idx=None):
     for i in range(0, n, bs):
         sel = slice(i, min(i + bs, n)) if idx is None else np.sort(idx[i:i + bs])
         xb = torch.from_numpy(np.asarray(X[sel])).to(device)
+        if TTA_G is not None:
+            xb[:, _H0:_H1] = 0
+            xb[:, _H0:_H0+4] = torch.from_numpy(TTA_G[sel]).to(device)
         yb = torch.from_numpy(np.asarray(y[sel]).astype(np.int64)).to(device)
         lg = policy.forward_eval(xb)[0]
         loss_sum += F.cross_entropy(lg, yb, reduction="sum").item()
@@ -183,6 +190,10 @@ def main() -> int:
                     default="opt_type_emb,opt_card,opt_attack,q_mlp,score_mlp",
                     help="--freeze-backbone 时**可训练**的顶层模块前缀（逗号分隔）。"
                          "q_mlp+score_mlp = logits 打分链；opt_* = 选项/牌/招式嵌入")
+    ap.add_argument("--tta-feats", default="",
+                    help="B: per-frame TTA probabilities .npy (N,4), written to slots 58..61")
+    ap.add_argument("--zero-hist", action="store_true",
+                    help="A/B: zero the 6 history slots (58..63) for both train/eval")
     ap.add_argument("--train-eval-n", type=int, default=8000,
                     help="每轮在 train 上抽多少帧算指标（-1=全量）")
     a = ap.parse_args()
@@ -196,6 +207,9 @@ def main() -> int:
     if not xdat.exists():
         raise SystemExit(f"✗ 缺 {xdat}（物化时流式写出的 X）")
     X = np.memmap(xdat, dtype=np.float32, mode="r", shape=(len(y), row_w))
+    TTA = np.load(a.tta_feats).astype(np.float32) if a.tta_feats else None
+    global TTA_G
+    TTA_G = TTA
     w_all = np.ones(len(y), dtype=np.float32)
     if a.weights:
         w_all = np.load(a.weights).astype(np.float32)
@@ -268,6 +282,11 @@ def main() -> int:
         for i in range(0, len(keep), LEGAL_BS):
             sel = np.sort(keep[i:i + LEGAL_BS])
             xb = torch.from_numpy(np.asarray(X[sel])).to(dev)
+            if a.zero_hist:
+                xb[:, _H0:_H1] = 0
+            if TTA is not None:
+                xb[:, _H0:_H1] = 0
+                xb[:, _H0:_H0+4] = torch.from_numpy(TTA[sel]).to(dev)
             yb = torch.from_numpy(y[sel].astype(np.int64)).to(dev)
             tv = policy.forward_eval(xb)[0].gather(1, yb[:, None]).squeeze(1)
             bad += int((tv < -1e8).sum())
@@ -315,6 +334,11 @@ def main() -> int:
             # 训练慢 20 倍（6 epoch 从 2 分钟变 44 分钟）。
             idx = np.sort(perm[i:i + a.bs])
             xb = torch.from_numpy(np.asarray(X[idx])).to(dev)
+            if a.zero_hist:
+                xb[:, _H0:_H1] = 0
+            if TTA is not None:
+                xb[:, _H0:_H1] = 0
+                xb[:, _H0:_H0+4] = torch.from_numpy(TTA[idx]).to(dev)
             yb = torch.from_numpy(y[idx].astype(np.int64)).to(dev)
             lg = policy.forward_eval(xb)[0]
             wb = torch.from_numpy(w_all[idx]).to(dev)
