@@ -1,26 +1,41 @@
 DeckID,卡组,Meta 占比,样本局数,最高LB,自己最高分,最高分玩家
-e1d7,z_ogerpon_toolbox_miwa（e1d7·knshnb）,12.90,0,1600.4,834.9,knshnb
-0d86,shuppet_dhelmise（0d86·やる気元気ミワハルキ 2nd ver.）,0.10,999,1594.4,751.5,やる気元気ミワハルキ 2nd ver.
-26c6,slowpoke_slowking（26c6·やる気元気ミワハルキ 2nd ver.）,0.20,1000,1594.4,,やる気元気ミワハルキ 2nd ver.
-0904,z_dragapult_dreepy_petit（0904·Petit Canard）,3.60,0,1554.6,976.0,Petit Canard
-3eaa,dreepy_drakloak（3eaa·Dipam Chakraborty）,18.30,0,1404.0,900.1,Dipam Chakraborty
-0b34,tealmaskogerponex-forestofvitality（0b34·ktr）,2.70,0,1334.3,,ktr
-8fe3,dreepy-drakloak（8fe3·tyr1218）,4.10,0,1318.5,,tyr1218
-1917,dreepy-drakloak（1917·RtoABC2）,0.90,0,1310.7,,RtoABC2
-5b8f,dreepy-drakloak（5b8f·RtoABC2）,2.70,0,1310.7,,RtoABC2
-049c,dreepy-drakloak（049c·バーベナヘレナでコンボ決めたい連合）,2.50,0,1291.4,,バーベナヘレナでコンボ決めたい連合
-cb25,beldum-metang（cb25·fufufukakaka）,2.60,0,1285.0,,fufufukakaka
-9180,unseen（9180·Swag Collectors）,2.80,0,1284.2,,Swag Collectors
-a47a,beldum_metang（a47a·SeaGoat）,10.80,0,1277.9,574.7,SeaGoat
-f5f8,abra_kadabra（f5f8·YumeNeko）,1.20,532,1145.1,993.5,YumeNeko
-0382,mega_kangaskhan_ex_dwebble（0382）,0.30,0,NA,,
-07be,dreepy_drakloak（07be）,0.50,0,NA,,
-2617,grookey_thwackey（2617）,1.50,92,NA,1033.5,
-3f45,abra_kadabra（3f45）,0.60,0,NA,,
-71b2,slowpoke-academyatnight（71b2）,1.10,0,NA,,
-77a5,mega_lucario_ex_solrock（77a5）,0.60,0,NA,,
-7e39,teal_mask_ogerpon_ex_applin（7e39）,9.30,42,NA,944.4,
-9bc9,unseen（9bc9）,0.30,0,NA,,
-9d6e,dunsparce_abra（9d6e）,4.20,36,NA,995.8,
-ea39,dreepy_drakloak（ea39）,3.40,105,NA,,
-f91d,beldum_metang（f91d）,3.20,0,NA,,
+0d86,shuppet_dhelmise（0d86·やる気元気ミワハルキ 2nd ver.）,0.50,999,1594.4,751.5,やる気元気ミワハルキ 2nd ver.
+26c6,slowpoke_slowking（26c6·やる気元気ミワハルキ 2nd ver.）,0.10,1000,1594.4,,やる気元気ミワハルキ 2nd ver.
+e1d7,z_ogerpon_toolbox_miwa（e1d7·knshnb）,22.10,0,1578.9,834.9,knshnb
+0904,z_dragapult_dreepy_petit（0904·Petit Canard）,4.50,0,1510.0,976.0,Petit Canard
+ce0d,mega_lopunny_ex_dunsparce（ce0d·Petit Canard）,3.00,0,1510.0,,Petit Canard
+9180,unseen（9180·やる気元気ミワハルキ 2nd ver.）,3.30,0,1468.7,,やる気元気ミワハルキ 2nd ver.
+6f99,mega_lucario_ex_solrock（6f99·fufufukakaka）,5.10,0,1442.3,,fufufukakaka
+cb25,beldum-metang（cb25·fufufukakaka）,2.30,0,1442.3,,fufufukakaka
+0d5f,duskull_kadabra（0d5f·OnTheEdgeOfLumen）,3.10,0,1386.4,,OnTheEdgeOfLumen
+3eaa,dreepy_drakloak（3eaa·Dipam Chakraborty）,15.10,0,1348.7,900.1,Dipam Chakraborty
+1f4b,?（1f4b·Psyduck）,0.80,0,1305.5,,Psyduck
+8fe3,dreepy-drakloak（8fe3·tyr1218）,2.20,0,1285.0,,tyr1218
+5b8f,dreepy-drakloak（5b8f·RtoABC2）,1.40,0,1271.0,,RtoABC2
+0b34,tealmaskogerponex-forestofvitality（0b34·ktr）,1.20,0,1261.8,,ktr
+d299,?（d299·Swag Collectors）,0.60,0,1241.8,,Swag Collectors
+f91d,beldum_metang（f91d·rfetamia）,1.90,0,1205.7,,rfetamia
+a47a,beldum_metang（a47a·utdiscant）,5.90,0,1189.9,574.7,utdiscant
+8b40,?（8b40·Jacky Xue）,2.00,0,1174.5,,Jacky Xue
+b8c7,?（b8c7·suk1yak1）,0.30,0,1164.6,,suk1yak1
+4fd1,?（4fd1·Believers of the Dark）,0.30,0,1146.9,,Believers of the Dark
+f5f8,abra_kadabra（f5f8·YumeNeko）,0.90,532,1145.1,993.5,YumeNeko
+0c44,?（0c44·mambo）,0.20,0,1093.5,,mambo
+7e39,teal_mask_ogerpon_ex_applin（7e39·fttcotttton）,3.80,42,1037.7,944.4,fttcotttton
+08ad,?（08ad·HungTing）,0.60,0,1028.7,,HungTing
+0382,mega_kangaskhan_ex_dwebble（0382）,0.10,0,NA,,
+049c,dreepy-drakloak（049c）,1.40,0,NA,,
+07be,dreepy_drakloak（07be）,0.20,0,NA,,
+1917,dreepy-drakloak（1917）,0.70,0,NA,,
+2617,grookey_thwackey（2617）,0.80,92,NA,1033.5,
+3f45,abra_kadabra（3f45）,0.20,0,NA,,
+4670,mega_lucario_ex_dudunsparce（4670）,2.30,0,NA,,
+71b2,slowpoke-academyatnight（71b2）,0.90,0,NA,,
+77a5,mega_lucario_ex_solrock（77a5）,0.20,0,NA,,
+7e79,mega_kangaskhan_ex_dwebble（7e79）,0.30,0,NA,,
+8028,?（8028）,0.40,0,NA,,
+9bc9,unseen（9bc9）,0.10,0,NA,,
+9d6e,dunsparce_abra（9d6e）,2.50,36,NA,995.8,
+b702,snover_mega_abomasnow_ex（b702）,0.60,0,NA,,
+dd63,dunsparce_dudunsparce（dd63）,0.30,0,NA,,
+ea39,dreepy_drakloak（ea39）,1.40,105,NA,,
